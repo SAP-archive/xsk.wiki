@@ -2,9 +2,9 @@
 
 This is the Wiki space of the project "XSK"
 
-### Parsers
+### Architecture
 
-[hdbtable](Parser-hdbtable)
+#### [Parsers](Parsers)
 
 ### Releases
 
