@@ -1,6 +1,6 @@
-## Home
+## [Home]()
 ## Architecture
-[Parsers](Parsers)
-[API](API)
+* [Parsers](Parsers)
+* [API](API)
 ## Infrastructure
-[Release Process](Release-Process)
+* [Release Process](Release-Process)
