@@ -1,5 +1,5 @@
 ## Home
 ## Architecture
-### [Parsers](Parsers)
+[Parsers](Parsers)
 ## Infrastructure
-### [Release Process](Release-Process)
+[Release Process](Release-Process)
