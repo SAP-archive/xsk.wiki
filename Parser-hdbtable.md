@@ -28,3 +28,13 @@ table.primaryKey.pkcolumns = ["Col1", "Col2"];
 
 > https://github.com/SAP/xsk/issues/27
 
+* Sample
+
+> https://github.com/SAP/xsk/tree/main/samples/hdb-simple
+
+* Modules
+
+> https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbtable
+
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/main/java/com/sap/xsk/hdb/ds/parser/hdbtable
+
