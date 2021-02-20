@@ -5,7 +5,8 @@ This is the Wiki space of the project "XSK"
 ### Architecture
 
 #### [Parsers](Parsers)
+#### [API](API)
 
-### Releases
+### Infrastructure
 
-[Release Process](Release-Process)
+#### [Release Process](Release-Process)
