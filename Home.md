@@ -10,3 +10,4 @@ This is the Wiki space of the project "XSK"
 ### Infrastructure
 
 * [Release Process](Release-Process)
+* [Release Notes](Release-Notes)
