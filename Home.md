@@ -29,6 +29,7 @@ This is the Wiki space of the project "XSK"
   * non-HDI related
     * [hdb-simple](/SAP/xsk/tree/main/samples/hdb-simple)
     * [xsjs-simple](/SAP/xsk/tree/main/samples/xsjs-simple)
+    * [products](/SAP/xsk/tree/main/samples/products)
   * HDI related
     * [hdi-simple](/SAP/xsk/tree/main/samples/hdi-simple)
     * [hdi-ext](/SAP/xsk/tree/main/samples/hdi-ext)
