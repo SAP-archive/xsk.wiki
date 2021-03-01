@@ -8,6 +8,10 @@ This is the Wiki space of the project "XSK"
   * hdb related artefacts
     * [hdbtable](Parser-hdbtable)
     * [hdbview](Parser-hdbview)
+  * xs related artefacts
+    * xsaccess
+    * xsprivileges
+    * xsjob
 * [API](API)
 * [Samples](Samples)
   * non-HDI related
