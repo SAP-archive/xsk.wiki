@@ -2,6 +2,7 @@
 ## Architecture
 * [Parsers](Parsers)
 * [API](API)
-## Infrastructure
+* [Samples](Samples)
+## Processes
 * [Release Process](Release-Process)
 * [Release Notes](Release-Notes)
