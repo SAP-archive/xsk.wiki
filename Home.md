@@ -8,6 +8,7 @@ This is the Wiki space of the project "XSK"
   * [hdbtable](Parser-hdbtable)
   * [hdbview](Parser-hdbview)
 * [API](API)
+* [Samples](Samples)
 
 ### Infrastructure
 
