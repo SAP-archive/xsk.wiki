@@ -24,9 +24,13 @@ table.indexes =  [
 table.primaryKey.pkcolumns = ["Col1", "Col2"];
 ```
 
-* Issue
+* Issues
 
 > https://github.com/SAP/xsk/issues/27
+
+> https://github.com/SAP/xsk/issues/46
+
+> https://github.com/SAP/xsk/issues/65
 
 * Sample
 
