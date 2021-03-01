@@ -8,10 +8,22 @@ This is the Wiki space of the project "XSK"
   * hdb related artefacts
     * [hdbtable](Parser-hdbtable)
     * [hdbview](Parser-hdbview)
+    * hdbtablefunction
+    * hdbprocedure
+    * hdbschema
+    * hdbti
+    * hdbsynonym
+    * hdbdd
+    * hdbsequence
+    * calculationview
+    * hdbcalculationview
   * xs related artefacts
     * xsaccess
     * xsprivileges
+    * xssecurestore
+    * xshttpdest
     * xsjob
+    * xsodata
 * [API](API)
 * [Samples](Samples)
   * non-HDI related
