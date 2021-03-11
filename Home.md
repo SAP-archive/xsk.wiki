@@ -9,7 +9,7 @@ This is the Wiki space of the project "XSK"
     * [hdbtable](Parser-hdbtable)
     * [hdbview](Parser-hdbview)
     * hdbtablefunction
-    * hdbprocedure
+    * [hdbprocedure](Parser-hdprocedure)
     * hdbschema
     * hdbti
     * hdbsynonym
