@@ -31,7 +31,7 @@ END
 > https://github.com/SAP/xsk/issues/78
 
 * Sample
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/test/resources/OrderProcedure.hdbprocedure
+> https://github.com/SAP/xsk/tree/main/samples/hdb-view
 
 * Modules
 
