@@ -8,7 +8,7 @@ This is the Wiki space of the project "XSK"
   * hdb related artefacts
     * [hdbtable](Parser-hdbtable)
     * [hdbview](Parser-hdbview)
-    * hdbtablefunction
+    * [hdbtablefunction](Parser-tablefunction)
     * [hdbprocedure](Parser-hdprocedure)
     * hdbschema
     * hdbti
