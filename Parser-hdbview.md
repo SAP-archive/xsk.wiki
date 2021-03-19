@@ -41,7 +41,7 @@ AS SELECT "Id" FROM "hdb_view::Item";
 
 > https://github.com/SAP/xsk/issues/47
 
-> https://github.com/SAP/xsk/issues/47
+> https://github.com/SAP/xsk/issues/108
 
 * Sample
 
