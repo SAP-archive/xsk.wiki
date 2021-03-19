@@ -12,7 +12,7 @@ This is the Wiki space of the project "XSK"
     * [hdbprocedure](Parser-hdprocedure)
     * hdbschema
     * hdbti
-    * hdbsynonym
+    * [hdbsynonym](Parser-hdbsynonym)
     * hdbdd
     * hdbsequence
     * calculationview
