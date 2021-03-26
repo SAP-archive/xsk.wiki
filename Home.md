@@ -14,7 +14,7 @@ This is the Wiki space of the project "XSK"
     * hdbti
     * [hdbsynonym](Parser-hdbsynonym)
     * hdbdd
-    * hdbsequence
+    * [hdbsequence](Parser-hdbsequence)
     * calculationview
     * hdbcalculationview
   * xs related artefacts
