@@ -2,6 +2,26 @@
 
 This is the Wiki space of the project "XSK"
 
+### Mission
+
+Provide XS Classic compatibility development tools and runtime stack for existing and new workloads running on the Kubernetes based environment.
+
+### Principles and Decisions
+
+* Open-source by default
+* Striving for near zero-modifications compatibility
+* Kubernetes based environment by default
+* Iterative regular deliveries
+* Customer focus
+
+### Development
+ 
+* Project Home: GitHub - https://github.com/SAP/xsk/
+* CI: GitHub Actions - https://github.com/SAP/xsk/actions
+* Backlog: GitHub Issues - https://github.com/sap/xsk/issues
+* Documentation: GitHub Wiki - https://github.com/SAP/xsk/wiki
+* Dev Process: GitHub Kanban - https://github.com/SAP/xsk/projects/1
+
 ### Architecture
 
 * [Parsers](Parsers)
