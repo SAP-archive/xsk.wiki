@@ -21,6 +21,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
 * Backlog: GitHub Issues - https://github.com/sap/xsk/issues
 * Documentation: GitHub Wiki - https://github.com/SAP/xsk/wiki
 * Dev Process: GitHub Kanban - https://github.com/SAP/xsk/projects/1
+* Slack channel: https://eclipse-dirigible.slack.com/archives/C01MV5PCF7X
 
 ### Architecture
 
