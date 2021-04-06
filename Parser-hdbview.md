@@ -15,6 +15,10 @@ schema="MYSCHEMA";
 query="SELECT T1.\"Column2\" FROM \"MYSCHEMA\".\"acme.com.test.views::MY_VIEW1\" AS T1 LEFT JOIN \"MYSCHEMA\".\"acme.com.test.views::MY_VIEW2\" AS T2 ON T1.\"Column1\" = T2.\"Column1\"";
 depends_on=["acme.com.test.views::MY_VIEW1", "acme.com.test.views::MY_VIEW2"];
 ```
+* Parser Hana version1 behavior ([issue](https://github.com/SAP/xsk/issues/108))
+1. Currently the Parser take into account if a given property is mandatory.
+1. If the property order is misplaced the parser will still parse the values.
+1. If more than one value of one property is provided then only the last one is taken.       
 
 * Sample HANA version2 syntax
 ```
