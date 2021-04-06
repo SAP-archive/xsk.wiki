@@ -33,7 +33,7 @@ The information on how to develop the design-time data-persistence model for an 
 * Parser behavior ([issue](https://github.com/SAP/xsk/issues/108))
 * >Currently the Parser do not take into account if a given property is mandatory.
 * >If the property order is misplaced the parser will still parse the values.
-* >If more than one value of one property is provided then only the first one is taken.
+* >If more than one value of one property is provided then only the last one is taken.
 * >The following examples will be parsed:
 ```
 {
