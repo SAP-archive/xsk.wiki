@@ -44,7 +44,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
     * xssecurestore
     * xshttpdest
     * xsjob
-    * xsodata
+    * [xsodata](Parser-xsodata)
 * [API](API)
 * [Samples](Samples)
   * non-HDI related
