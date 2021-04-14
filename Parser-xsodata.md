@@ -34,26 +34,16 @@ The information on how to develop the design-time data-persistence model for an 
 * Link to grammer definition:
 
 * Issues
-
-> https://github.com/SAP/xsk/issues/28
-
-> https://github.com/SAP/xsk/issues/62
-
-> https://github.com/SAP/xsk/issues/47
-
-> https://github.com/SAP/xsk/issues/108
+>
 
 * Sample
 
-> https://github.com/SAP/xsk/tree/main/samples/hdb-view
+> 
 
 * Modules
 
-> https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbview
-
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/main/java/com/sap/xsk/hdb/ds/parser/hdbview
+>
 
 * Tests
-> https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbview/com.sap.xsk.parser.hdbview/src/test/java
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/test/java/com/sap/xsk/hdb/ds/test/XSKViewParserTest.java
+>
 
