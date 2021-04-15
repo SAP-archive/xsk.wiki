@@ -3,14 +3,13 @@
 The information on how to develop the design-time data-persistence model for an XSK application using the XSODATA syntax
 
 ### Reference
+SAP Help
 
-* SAP Help
+[Tutorial: Use the SAP HANA OData Interface](https://help.sap.com/viewer/b3d0daf2a98e49ada00bf31b7ca7a42e/2.0.03/en-US/502dbde2cbeb4f27b0e9b9887b0097b7.html)
 
-> *  [Tutorial: Use the SAP HANA OData Interface](https://help.sap.com/viewer/b3d0daf2a98e49ada00bf31b7ca7a42e/2.0.03/en-US/502dbde2cbeb4f27b0e9b9887b0097b7.html)
+[OData Service-Definition Examples (XS Advanced)](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/02e91608eb174dcea6d544aad6ea2e12.html)
 
-> *  [OData Service-Definition Examples (XS Advanced)](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/02e91608eb174dcea6d544aad6ea2e12.html)
-
-* Which syntax is supported from the parser
+###  Supported syntax from the parser
 
 | Supportable | xsodata syntax                        | (XSKXsodataParser) | Comments                                                                                                                         |
 |-------------|---------------------------------------|--------------------|----------------------------------------------------------------------------------------------------------------------------------|
@@ -22,7 +21,7 @@ The information on how to develop the design-time data-persistence model for an 
 | HANA v1/v2  | odata associations                    | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/595f0a124602449695bf15711032186c.html) |
 | HANA v1/v2  | odata aggregations                    | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/64560b807f004d8189b94385e5d02f1e.html) |
 | HANA v1/v2  | odata parameters entitysets           | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/2ec97095dcbd420794670912e3bc9cd6.html) |
-| HANA v1/v2  | odata Etag support                    | NOT SUPPORTED      | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/17b479e1e928465baa07a5688fd5e355.html) |
+| HANA v1/v2  | odata Etag support                    | SUPPORTED      | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/17b479e1e928465baa07a5688fd5e355.html) |
 | HANA v1/v2  | odata nullable properties             | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/79b338c0296c4518b83aa6b19133bba5.html) |
 | HANA v1/v2  | odata configurable cash settings      | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/a5d3bea8a6ae43779ffaaae925554d0b.html) |
 | HANA v2     | OData Hints for SQL Select Statements | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.05/en-US/34c4b422010c45a795362d8ac6a32638.html) |
@@ -31,19 +30,11 @@ The information on how to develop the design-time data-persistence model for an 
 | HANA v1/v2  | validation scrips with XS JavaScript  | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/74dcb4480e80455eb0cfaacc4c739068.html) |
 | HANA v1/v2  | validation exit with SQL script       | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/3621f082a10241759f0ec01f56319ae3.html) |
 
-* Link to grammer definition:
+### Grammar definition:
+[Link](https://github.com/SAP/xsk/blob/main/modules/parsers/parser-xsodata/com.sap.xsk.parser.xsodata/src/main/antlr4/com/sap/xsk/parser/xsodata/core/Hdbxsodata.g4)
 
-* Issues
->
+#### Modules
 
-* Sample
+> https://github.com/SAP/xsk/tree/main/modules/parsers/parser-xsodata
 
-> 
-
-* Modules
-
->
-
-* Tests
->
 
