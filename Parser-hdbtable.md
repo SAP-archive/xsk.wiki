@@ -33,6 +33,7 @@ COLUMN TABLE "MYSCHEMA::MYTABLE" (
 ```
 
 * Parser specific details
+
 The order of the table's properties, as well as column's and index's properties is not taken into account when table definition is parsed. 
 Exception will be thrown if a property is defined more than once in the *.hdbtable file. Also, additional exception will be thrown in case a mandatory field is missing.
 
@@ -53,4 +54,9 @@ Exception will be thrown if a property is defined more than once in the *.hdbtab
 > https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbtable
 
 > https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/main/java/com/sap/xsk/hdb/ds/parser/hdbtable
+
+* Tests
+> https://github.com/SAP/xsk/blob/5d4a0179e43825a99a623dd1c34a17c42d822813/modules/engines/engine-hdb/src/test/java/com/sap/xsk/hdb/ds/test/XSKTableParserTest.java
+
+
 
