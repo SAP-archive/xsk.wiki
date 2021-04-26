@@ -30,6 +30,9 @@ SAP Help
 | HANA v1/v2  | validation scrips with XS JavaScript  | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/74dcb4480e80455eb0cfaacc4c739068.html) |
 | HANA v1/v2  | validation exit with SQL script       | SUPPORTED          | [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/3621f082a10241759f0ec01f56319ae3.html) |
 
+###
+Supported [sap annotations](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0)
+
 ### Grammar definition:
 [Link](https://github.com/SAP/xsk/blob/main/modules/parsers/parser-xsodata/com.sap.xsk.parser.xsodata/src/main/antlr4/com/sap/xsk/parser/xsodata/core/Hdbxsodata.g4)
 
