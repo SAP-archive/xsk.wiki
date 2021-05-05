@@ -1,4 +1,4 @@
-# Cheatsheet
+# Cheat Sheet
 
 ## Clean up XSK database
 
