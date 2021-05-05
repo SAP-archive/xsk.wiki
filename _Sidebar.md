@@ -6,5 +6,5 @@
 ## Processes
 * [Release Process](Release-Process)
 * [Release Notes](Release-Notes)
-## Misc
-* [Cheatsheet](cheatsheet)
+## Tips & Tricks
+* [Cheat Sheet](cheat-sheet)
