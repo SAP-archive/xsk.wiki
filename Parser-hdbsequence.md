@@ -38,7 +38,10 @@ Parser is independent from properties order. However, exception will be thrown i
 > * https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbsequence
 > * https://github.com/SAP/xsk/tree/main/modules/engines/engine-hdb/src/main/java/com/sap/xsk/hdb/ds/parser/hdbsequence
 
-* Tests
+* Unit Tests
 > * https://github.com/SAP/xsk/blob/main/modules/engines/engine-hdb/src/test/java/com/sap/xsk/hdb/ds/test/parser/XSKHDBSequenceParserTest.java
 > * https://github.com/SAP/xsk/blob/main/modules/engines/engine-hdb/src/test/java/com/sap/xsk/hdb/ds/test/processors/HDBSequenceProcessorsTest.java
+
+* Integration Tests
+> https://github.com/SAP/xsk/blob/main/modules/engines/engine-hdb/src/test/java/com/sap/xsk/hdb/ds/test/itest/hdbsequence/XSKHDBSequenceParserPostgreSQLITCase.java
 
