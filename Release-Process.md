@@ -26,3 +26,13 @@
     git commit -m "version set to 2.0.0-SNAPSHOT for Development"
     git push
     ```
+
+How-to
+---
+
+Delete Tag:
+
+```
+git tag -d v1.0.0
+git push --delete origin v1.0.0
+```
