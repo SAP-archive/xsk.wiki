@@ -46,6 +46,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
     * xsjob
     * [xsodata](Parser-xsodata)
 * [API](API)
+  * [$.db](api-db)
 * [Samples](Samples)
   * non-HDI related
     * [hdb-simple](/SAP/xsk/tree/main/samples/hdb-simple)
