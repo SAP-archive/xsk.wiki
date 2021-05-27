@@ -81,4 +81,9 @@ Example of .xsodata will generated the following OData2ODataHTransformer
 | delete        | fordid      | N/A                        |
 ```
 
+### XSKOData2ODataMTransformer
+Dirigible Odata supports the following Multiplicity values:
+ ```ZERO_TO_ONE("0..1"), MANY("*"), ONE("1");```
+
+XSODATA  Multiplicity '1..*' is NOT SUPPORTED
 
