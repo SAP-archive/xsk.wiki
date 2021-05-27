@@ -71,7 +71,7 @@ if ($.request.method === $.net.http.GET) {
 
 * Unit Tests
 
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/response.xsjs
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/response/response.xsjs
 
 * Integration Tests ❌
 
