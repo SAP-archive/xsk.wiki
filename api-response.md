@@ -54,11 +54,11 @@ if ($.request.method === $.net.http.GET) {
 |--------------|--------------------------------------------------------|:--------:|
 | body         | The body of the response.                              |    ✅   |
 | cacheControl | Easy access to the cache control header of the entity. |    ❌   |
-| contentType  | The content type of the entity.                        |    ✅   |
+| contentType  | The content type of the entity.                        |    :warning:   |
 | cookies      | The cookies associated with the entity.                |    ❌   |
 | entities     | The sub-entities of the entity.                        |    ❌   |
 | headers      | The headers of the entity.                             |    ✅   |
-| status       | The HTTP status code of the outgoing HTTP response.    |    ❌   |
+| status       | The HTTP status code of the outgoing HTTP response.    |    :warning:   |
 
 | Methods    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
