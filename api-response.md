@@ -16,31 +16,36 @@ Represents the HTTP response currently being populated. This API is used for ret
 
 ```javascript
 function filterCarsByColor(color) {
-    // ...filter operation
+  // ...filter operation
 }
 
-if($.request.method === $.net.http.GET) {
-   // get query parameter color
-   let color = $.request.parameters.get("color");
-   
-   // handle some request operation if color param has been passed else return bad request
-   if(color) {
-       let cars = filterCarsByColor(color);
-       
-       // send response with filtered cars by color
-       $.response.contentType = "application/json";
-       $.response.status = $.net.http.OK;
-       $.response.setBody(JSON.stringify({"cars": cars}));
-   }
-   else {
-       $.response.status = $.net.http.BAD_REQUEST;
-       $.response.setBody(JSON.stringify({"error": "missing color parameter"}));
-   }
+if ($.request.method === $.net.http.GET) {
+  // get query parameter color
+  let color = $.request.parameters.get("color");
+
+  // handle some request operation if color param has been passed else return bad request
+  if (color) {
+    let cars = filterCarsByColor(color);
+
+    // send response with filtered cars by color
+    $.response.contentType = "application/json";
+    $.response.status = $.net.http.OK;
+    $.response.setBody(JSON.stringify({
+      "cars": cars
+    }));
+  } else {
+    $.response.status = $.net.http.BAD_REQUEST;
+    $.response.setBody(JSON.stringify({
+      "error": "missing color parameter"
+    }));
+  }
 } else {
-   // unsupported method
-   $.response.status = $.net.http.INTERNAL_SERVER_ERROR;
+  // unsupported method
+  $.response.status = $.net.http.NOT_FOUND;
+  $.response.setBody(JSON.stringify({
+    "error": "not found"
+  }));
 }
-
 ```
 
 * Coverage
