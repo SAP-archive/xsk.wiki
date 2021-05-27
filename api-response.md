@@ -75,6 +75,12 @@ if ($.request.method === $.net.http.GET) {
 
 * Integration Tests ❌
 
+### Wiki icons legend
+
+✅ - Feature implemented and working as supposed. <br />
+:warning: - Feature partially implemented and needs to be finished. <br />
+❌ - Feature not implemented yet.
+
 
 
 
