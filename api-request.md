@@ -15,6 +15,59 @@ Represents the client HTTP request currently being processed. This API is used f
 * Sample usage:
 
 ```javascript
+function getUser(id) {
+    // retrieve user by id
+}
+
+function createUser(data) {
+    // create user
+}
+
+function deleteUser(id) {
+    // delete user
+}
+
+if($.request.queryPath === "/users") {
+    const id = $.request.parameters.get("id");
+    if ($.request.method === $.net.http.PUT) {
+        if($.request.contentType === "application/json") {
+            createUser($.request.body);
+
+            $.response.setBody(`created user [${ JSON.stringify($.request.body.asString()) }]`)
+        } else {
+            $.response.setBody(JSON.stringify({
+                "error": "Unsupported content type."
+            }));
+        }
+    } else if(id) {
+        switch($.request.method) {
+            case $.net.http.GET:
+                getUser(id);
+
+                $.response.setBody(`retrieved user with id ${ id }`);
+
+                break;
+            case $.net.http.DELETE:
+                deleteUser(id);
+
+                $.response.setBody(`deleted user with id [${ id }]`);
+
+                break;
+            default:
+                $.response.setBody(JSON.stringify({
+                    "error": `Unsupported method [${ $.request.method }]` 
+                }));
+        }
+    } else {
+        $.response.setBody(JSON.stringify({
+            "error": "Missing required parameter [id]"
+        }));
+    }
+} else {
+    $.response.setBody(JSON.stringify({ 
+        "error": `Unsupported query path [${ $.request.queryPath }]` 
+    }));
+}
 ```
 
 * Coverage
