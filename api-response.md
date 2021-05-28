@@ -62,7 +62,7 @@ if ($.request.method === $.net.http.GET) {
 
 | Methods    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
-| setBody()  | Sets the body of the entity.                                    |    ✅   |
+| setBody()  | Sets the body of the entity.                                    |    :warning:   |
 | followUp() | Enable running a follow up job that executes in the background. |    ❌   |
 
 * Issues
