@@ -1,5 +1,21 @@
 ## Parsers
 
-* [hdbtable](Parser-hdbtable)
-* [hdbview](Parser-hdbview)
-* [hdbsequence](Parser-hdbsequence)
+* hdb related artefacts
+    * [hdbtable](Parser-hdbtable)
+    * [hdbview](Parser-hdbview)
+    * [hdbtablefunction](Parser-tablefunction)
+    * [hdbprocedure](Parser-hdprocedure)
+    * hdbschema
+    * hdbti
+    * [hdbsynonym](Parser-hdbsynonym)
+    * hdbdd
+    * [hdbsequence](Parser-hdbsequence)
+    * calculationview
+    * hdbcalculationview
+  * xs related artefacts
+    * xsaccess
+    * xsprivileges
+    * xssecurestore
+    * xshttpdest
+    * xsjob
+    * [xsodata](Parser-xsodata)
