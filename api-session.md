@@ -15,30 +15,33 @@ Represents the Session with its fields and methods.
 * Sample usage:
 
 ```javascript
-var username = $.session.getUsername()
-var timeout = $.session.getTimeout()
-var token = $.session.getSecurityToken()
-var authType = $.session.authType
+var session = $.session;
+var response = require('http/v4/response');
+
+var username = session.getUsername()
+var timeout = session.getTimeout()
+var token = session.getSecurityToken()
+var authType = session.authType
 
 // Check if a particular user has the "Administrator" role
-if (username === "dirigible" && $.session.hasAppPrivilege("Administrator")) {
+if (username === "dirigible" && session.hasAppPrivilege("Administrator")) {
     // Check a specific system privilege for that user
-    if ($.session.hasSystemPrivilege("Dirigible")) {
+    if (session.hasSystemPrivilege("Dirigible")) {
         // Perform some operation with his session's information
-        $.trace.info("Username: " +username+ " with session authentication type: " +authType+ " token: " +token+ " and timeout " +timeout);
+        response.println("Username: " +username+ " with session authentication type: " +authType+ " token: " +token+ " and timeout " +timeout);
     }
 } else {
     // Assert that the user is a Developer in all other cases
     try {
-        $.session.assertAppPrivilege("Developer");
+        session.assertAppPrivilege("Developer");
         // Check the authentification type
         if (authType === "BASIC") {
             // Use the information from the current session
-            $.trace.info("Username: " +username+ " with session authentication type: " +authType+ " token: " +token+ " and timeout " +timeout);
+            response.println("Username: " +username+ " with session authentication type: " +authType+ " token: " +token+ " and timeout " +timeout);
         }
     } catch(error) {
         //Display the missing role that was being asserted
-        $.trace.error("User does not have the role: " +error.privilege)
+        response.println("User does not have the role: " +error.privilege)
     }
 }
 ```
