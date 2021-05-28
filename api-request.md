@@ -27,7 +27,7 @@ function deleteUser(id) {
     // delete user
 }
 
-if($.request.queryPath === "/users") {
+if(/\/?users$/.test($.request.queryPath)) {
     const id = $.request.parameters.get("id");
     if ($.request.method === $.net.http.PUT) {
         if($.request.contentType === "application/json") {
