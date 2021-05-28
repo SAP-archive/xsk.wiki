@@ -12,7 +12,7 @@
     * [hdbsequence](Parser-hdbsequence)
     * calculationview
     * hdbcalculationview
-  * xs related artefacts
+* xs related artefacts
     * xsaccess
     * xsprivileges
     * xssecurestore
