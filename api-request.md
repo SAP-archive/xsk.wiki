@@ -33,7 +33,7 @@ if($.request.queryPath === "/users") {
         if($.request.contentType === "application/json") {
             createUser($.request.body);
 
-            $.response.setBody(`created user [${ JSON.stringify($.request.body.asString()) }]`)
+            $.response.setBody(`created user [${ JSON.stringify($.request.body.asString()) }]`);
         } else {
             $.response.setBody(JSON.stringify({
                 "error": "Unsupported content type."
