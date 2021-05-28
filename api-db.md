@@ -26,9 +26,10 @@ try {
     // Make sure to create the table only once
     connection.prepareStatement("CREATE TABLE " + tableName + " (NAME varchar(255), AGE int)").execute();
 
-    var insertStatement = connection.prepareStatement("INSERT INTO " + tableName +  " (NAME, AGE) VALUES ('Bob', 20), ('Alice', 21);");
-       var rows = insertStatement.executeUpdate();
-       response.println("Query OK, " + rows + " rows affected\n");
+    var insertStatement = connection.prepareStatement("INSERT INTO " + tableName +  
+                                                      " (NAME, AGE) VALUES ('Bob', 20), ('Alice', 21);");
+    var rows = insertStatement.executeUpdate();
+    response.println("Query OK, " + rows + " rows affected\n");
     insertStatement.close();
 
     var selectStatement = connection.prepareStatement("SELECT * FROM " + tableName);
