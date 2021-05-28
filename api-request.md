@@ -93,9 +93,7 @@ if(/\/?users$/.test($.request.queryPath)) {
 
 > https://github.com/SAP/xsk/issues/12
 
-* Unit Tests
-
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/request/request.xsjs
+* Unit Tests ❌
 
 * Integration Tests ❌
 
