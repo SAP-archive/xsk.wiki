@@ -85,7 +85,7 @@ Example of .xsodata will generated the following OData2ODataHTransformer
 Dirigible Odata supports the following Multiplicity values:
  ```ZERO_TO_ONE("0..1"), MANY("*"), ONE("1");```
 
-XSODATA  Multiplicity '1..*' is NOT SUPPORTED
+XSODATA  Multiplicity '1..*' is converted to '*', because '1..*' is not supported from odata.
 
 XSKOData2ODataMTransformer rely on ForeignKey definitions on DB side.
 if there are no ForeignKey constraint between tables in the DB, then all navigations must be defined inside .odata file, otherwise no navigations will be exposed though the odata service.
@@ -98,3 +98,35 @@ service namespace "np"{
 }
 ```
 
+### XSKOData2ODataXTransformer
+The transformer include OData4SAP annotations (OData Adaptor for SAP Annotations) which is activated in .xsodata service via
+
+```
+service {}
+
+/* Required to show annotations in $metadata like: sap:filterable="false"  */
+annotations     {
+	enable      OData4SAP;
+	enable      OData4SAP;
+}
+```
+[SAP Annotations for OData Version 2.0](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0)
+
+| Element edm:EntitySet<br>Attribute Name | XSK Odata Support |
+| --------------------------------------- | ----------------- |
+| label                                   | No                |
+| creatable                               | Yes               |
+| updatable                               | Yes               |
+| updatable-path                          | No                |
+| deletable                               | Yes               |
+| deletable-path                          | No                |
+| searchable                              | No                |
+| pageable                                | No                |
+| topable                                 | No                |
+| countable                               | No                |
+| addressable                             | No                |
+| requires-filter                         | No                |
+| change-tracking                         | No                |
+| maxpagesize                             | No                |
+| delta-link-validity                     | No                |
+| semantics                               | No                |
