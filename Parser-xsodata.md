@@ -99,17 +99,8 @@ service namespace "np"{
 ```
 
 ### XSKOData2ODataXTransformer
-The transformer include OData4SAP annotations (OData Adaptor for SAP Annotations) which is activated in .xsodata service via
+[SAP ODATA Annotations for XSOData XS2](https://github.wdf.sap.corp/xs2/xsodata/blob/cb734da393e83e9e893c10e720af53bd5e43c481/documentation/annotations.md)
 
-```
-service {}
-
-/* Required to show annotations in $metadata like: sap:filterable="false"  */
-annotations     {
-	enable      OData4SAP;
-	enable      OData4SAP;
-}
-```
 [SAP Annotations for OData Version 2.0](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0)
 
 | Element edm:EntitySet<br>Attribute Name | XSK Odata Support |
