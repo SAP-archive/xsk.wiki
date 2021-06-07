@@ -142,7 +142,7 @@ response.close();
 |--------------|--------------------------------------------------------|:--------:|
 | getParameterCount() |Returns the number of the parameters in the prepared statement                              |    :warning:   |
 | getParameterMode(index) | Returns the mode of the specified parameter                              |    :warning:   |
-| getParameterName(columnIndex) | Returns the name of the specified parameter                        |    :warning:   |
+| getParameterName(columnIndex) | Returns the name of the specified parameter                        |    ❌    |
 | getParameterType(columnIndex) | Returns the type ($.db.types) of the specified parameter                           |    :warning:   |
 | getParameterTypeName(columnIndex) | Returns the type name of the specified parameter                              |    :warning:   |
 | getPrecision(columnIndex) | Returns the designated parameter's number of decimal digits                              |    :warning:   |
