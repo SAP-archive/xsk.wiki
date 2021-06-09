@@ -23,7 +23,7 @@ let net = $.net;
 | Classes      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
 | [Mail](class-net.Mail) | Class for constructing and sending multipart emails.     |    ✅   |
-| SMTPConnection | Class for sending $.net.Mail objects via SMTP connection.                      |    ❌   |
+| [SMTPConnection](class-net.SMTPConnection) | Class for sending $.net.Mail objects via SMTP connection.                      |    ❌   |
 
 | Members    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
