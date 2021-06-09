@@ -4,3 +4,6 @@
 * [$.request](api-request)
 * [$.response](api-response)
 * [$.session](api-session)
+* [$.trace](api-trace)
+* [$.net](api-net)
+* [$.net.http](api-net.http)
