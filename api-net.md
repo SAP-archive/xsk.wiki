@@ -22,7 +22,6 @@ let net = $.net;
 
 | Classes      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| Destination | Contains metadata, for example, host name, port number and custom values. |    ❌   |
 | Mail | Class for constructing and sending multipart emails.     |    ✅   |
 | SMTPConnection | Class for sending $.net.Mail objects via SMTP connection.                      |    ❌   |
 
