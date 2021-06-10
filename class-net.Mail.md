@@ -77,7 +77,7 @@ $.response.setBody(response);
 
 | Classes      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| Part | Class for constructing email parts. |    ✅   |
+| [Part](class net.Mail.Part) | Class for constructing email parts. |    ✅   |
 
 | Members      | Type | Description                                            | Status |
 |--------------|------|--------------------------------------------------------|:--------:|
