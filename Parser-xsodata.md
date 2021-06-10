@@ -100,24 +100,27 @@ service namespace "np"{
 
 ### XSKOData2ODataXTransformer
 [SAP ODATA Annotations for XSOData XS2](https://github.wdf.sap.corp/xs2/xsodata/blob/cb734da393e83e9e893c10e720af53bd5e43c481/documentation/annotations.md)
-
 [SAP Annotations for OData Version 2.0](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0)
 
-| Element edm:EntitySet<br>Attribute Name | XSK Odata Support |
-| --------------------------------------- | ----------------- |
-| label                                   | No                |
-| creatable                               | Yes               |
-| updatable                               | Yes               |
-| updatable-path                          | No                |
-| deletable                               | Yes               |
-| deletable-path                          | No                |
-| searchable                              | No                |
-| pageable                                | No                |
-| topable                                 | No                |
-| countable                               | No                |
-| addressable                             | No                |
-| requires-filter                         | No                |
-| change-tracking                         | No                |
-| maxpagesize                             | No                |
-| delta-link-validity                     | No                |
-| semantics                               | No                |
+| Element            | Dirigible Supportability |
+| ------------------------------ | ---- |
+| Element edm:Schema             | :x:|
+| Element edm:EntityContainer    | :x:|
+| Element edm:EntitySet          | :heavy_check_mark:|
+| Element edm:EntityType         | :heavy_check_mark:|
+| Element edm:Property           | :heavy_check_mark:|
+| Element edm:NavigationProperty | :heavy_check_mark:|
+| Element edm:FunctionImport     | :x:|
+| Element sap:value-constraint   | :x:|
+| Element edm:Parameter          | :x:|
+| Element edm:AssociationSet     | :heavy_check_mark:|
+
+  
+For all the list of annotations check the official documentation [SAP OData Annotations v2.X](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/b7fb60b91ee54a75bb03e54af1316229.html)
+XSK supports only the below cases:
+| edm:EntitySet | Parameter Value | Requirement                                                                                                  |
+| ------------- | --------------- | ------------------------------------------------------------------------------------------------------------ |
+| sap:creatable | “false”         | The "create forbidden" setting is defined for the entity set in the OData service definition (.xsodata) file |
+| sap:updatable | “false”         | The "update forbidden" setting is defined for the entity set in the OData service definition (.xsodata) file |
+| sap:deletable | “false”         | The "delete forbidden" setting is defined for the entity set in the OData service definition (.xsodata) file |
+
