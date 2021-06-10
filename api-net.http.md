@@ -22,7 +22,7 @@ let http = $.net.http;
 
 | Classes      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| Destination | Contains metadata, for example, host name, port number and custom values. |    :warning:   |
+| [Destination](class-net.http.Destination) | Contains metadata, for example, host name, port number and custom values. |    :warning:   |
 | Client | HTTP(s) Client for outbound connectivity. This client supports HTTP and HTTPs connections over HTTP or SOCKS proxy.     |    :warning:   |
 | Request | Request class to be used with HTTP client.                      |    :warning:   |
 
