@@ -23,6 +23,9 @@ var timeout = session.getTimeout()
 var token = session.getSecurityToken()
 var authType = session.authType
 
+// Check the language of the session
+response.println("Session language: " +session.language)
+
 // Check if a particular user has the "Administrator" role
 if (username === "dirigible" && session.hasAppPrivilege("Administrator")) {
     // Check a specific system privilege for that user
@@ -44,6 +47,9 @@ if (username === "dirigible" && session.hasAppPrivilege("Administrator")) {
         response.println("User does not have the role: " +error.privilege)
     }
 }
+
+// After all calls are complete, check the invocation count of the current session
+response.println("Invocation count: " +session.getInvocationCount());
 ```
 
 * Coverage
