@@ -57,7 +57,7 @@ response.println("Invocation count: " +session.getInvocationCount());
 | Members      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
 | authType | Authentication method that was used for the current session. |    ✅   |
-| language | Language of the session in IETF (BCP 47) format.     |    ❌   |
+| language | Language of the session in IETF (BCP 47) format.     |    ✅   |
 | samlAttribute | Provides the detailed content of the AttributeStatement tag which can be part of a SAML assertion.                      |    ❌   |
 | samlUserInfo | Provides the materialized content of the AttributeStatement tag which can be part of a SAML assertion.           |    ❌   |
 
@@ -65,7 +65,7 @@ response.println("Invocation count: " +session.getInvocationCount());
 |------------|-----------------------------------------------------------------|:--------:|
 | assertAppPrivilege(privilegeName)  | Asserts that the logged-on user has a specified application privilege. |    ✅   |
 | assertSystemPrivilege(privilegeName) | Asserts that the logged-on user has a specified system privilege. |    ✅    |
-| getInvocationCount() | Returns the number of requests sent to the current session. |    ❌    |
+| getInvocationCount() | Returns the number of requests sent to the current session. |    ✅    |
 | getSecurityToken() | Returns unique session-specific token that could be used for XSRF prevention. |    ✅    |
 | getTimeout() | The timeout of the XS session in seconds. |    ✅    |
 | getUsername() | Returns the username of the logged-on database user. |    ✅    |
