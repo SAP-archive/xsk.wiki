@@ -48,6 +48,12 @@ response.print("multiply = "+multiply);
 
 > https://github.com/SAP/xsk/issues/18
 
+* Unit Tests
+
+> https://github.com/vanolincikus/xsk/blob/import_%2318/modules/engines/engine-xsjs/src/test/resources/test/xsk/import/import.xsjs
+
+* Integration Tests ❌
+
 ✅ - Feature implemented and working as supposed. <br />
 :warning: - Feature partially implemented and needs to be finished. <br />
 ❌ - Feature not implemented yet.
