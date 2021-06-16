@@ -13,7 +13,25 @@ Imports a server-side JavaScript library artifact. The library is a design-time 
 > https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/xsk/import
 
 * Sample usage:
+
+in xsk:
+```
+root/
+|-- sap
+     |--myapp
+          |--lib
+             |--math.xsjslib
+```
+* Parameters:
+
+| Name  | type | Description |
+| ------------- | ------------- | ------------- |
+| package  | string  | The name of the package in which the library object is located |
+| library  | string  | The name of the library object in the repository (without the suffix .xsjslib)  |
+
 ```javascript
+// import .xsjslib to our file using $.import api ("package","library")
+//in our case package equals "sap.myapp.lib"
 var mathlib = $.import("sap.myapp.lib","math");
 var response = require('http/v4/response');
 
