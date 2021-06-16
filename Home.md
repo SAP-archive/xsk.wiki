@@ -53,6 +53,8 @@ Provide XS Classic compatibility development tools and runtime stack for existin
   * [$.trace](api-trace)
   * [$.net](api-net)
   * [$.net.http](api-net.http)
+  * [$.import](api-import)
+
 * [Samples](Samples)
   * non-HDI related
     * [hdb-simple](/SAP/xsk/tree/main/samples/hdb-simple)
