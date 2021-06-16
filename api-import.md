@@ -40,8 +40,8 @@ var multiply = mathlib.multiply(4,9);
 var division = mathlib.division(9,3);
 
 response.print("number is "+ square);
-response.print("devision = "+division);
-response.print("multiply = "+multiply);
+response.print("devision = "+ division);
+response.print("multiply = "+ multiply);
 ```
 
 * Issues
