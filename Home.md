@@ -54,6 +54,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
   * [$.net](api-net)
   * [$.net.http](api-net.http)
   * [$.import](api-import)
+  * [$.util](api-util)
 
 * [Samples](Samples)
   * non-HDI related
