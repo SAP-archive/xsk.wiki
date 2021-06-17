@@ -8,3 +8,4 @@
 * [$.net](api-net)
 * [$.net.http](api-net.http)
 * [$.import](api-import)
+* [$.util](api-util)
