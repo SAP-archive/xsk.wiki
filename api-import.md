@@ -50,7 +50,7 @@ response.print("multiply = "+ multiply);
 
 * Unit Tests
 
-> https://github.com/vanolincikus/xsk/blob/import_%2318/modules/engines/engine-xsjs/src/test/resources/test/xsk/import/import.xsjs
+> https://github.com/SAP/xsk/blob/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/import/import.xsjs
 
 * Integration Tests ❌
 
