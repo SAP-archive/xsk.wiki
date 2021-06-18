@@ -29,15 +29,13 @@ SAP Help
 | HANA v1/v2 	| validation scrips with XS JavaScript 	| SUPPORTED 	| no odata  representation exist 	| not relevant 	| SUPPORTED 	| [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/74dcb4480e80455eb0cfaacc4c739068.html) 	|
 | HANA v1/v2 	| validation exit with SQL script 	| SUPPORTED 	| no odata  representation exist 	| not relevant 	| SUPPORTED 	| [documentation](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/3621f082a10241759f0ec01f56319ae3.html) 	|
 
-###
-Supported [sap annotations](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0)
 
 ### Grammar definition:
 [Link](https://github.com/SAP/xsk/blob/main/modules/parsers/parser-xsodata/com.sap.xsk.parser.xsodata/src/main/antlr4/com/sap/xsk/parser/xsodata/core/Hdbxsodata.g4)
 
 #### Modules
 
-> https://github.com/SAP/xsk/tree/main/modules/parsers/parser-xsodata
+https://github.com/SAP/xsk/tree/main/modules/parsers/parser-xsodata
 
 # Transformers
 ### XSKOData2ODataHTransformer
@@ -100,9 +98,10 @@ service namespace "np"{
 
 ### XSKOData2ODataXTransformer
 [SAP ODATA Annotations for XSOData XS2](https://github.wdf.sap.corp/xs2/xsodata/blob/cb734da393e83e9e893c10e720af53bd5e43c481/documentation/annotations.md)
+
 [SAP Annotations for OData Version 2.0](https://wiki.scn.sap.com/wiki/display/EmTech/SAP+Annotations+for+OData+Version+2.0)
 
-| Element            | Dirigible Supportability |
+|Annotation Element            | Dirigible Annotation Supportability |
 | ------------------------------ | ---- |
 | Element edm:Schema             | :x:|
 | Element edm:EntityContainer    | :x:|
@@ -117,10 +116,12 @@ service namespace "np"{
 
   
 For all the list of annotations check the official documentation [SAP OData Annotations v2.X](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/b7fb60b91ee54a75bb03e54af1316229.html)
+
 XSK supports only the below cases:
 | edm:EntitySet | Parameter Value | Requirement                                                                                                  |
 | ------------- | --------------- | ------------------------------------------------------------------------------------------------------------ |
 | sap:creatable | “false”         | The "create forbidden" setting is defined for the entity set in the OData service definition (.xsodata) file |
 | sap:updatable | “false”         | The "update forbidden" setting is defined for the entity set in the OData service definition (.xsodata) file |
 | sap:deletable | “false”         | The "delete forbidden" setting is defined for the entity set in the OData service definition (.xsodata) file |
+| sap:semantics | “aggregate”     |Where aggregation is defined for the entity set of the entity type using "aggregates" expression in .xsodata file|
 
