@@ -1,4 +1,5 @@
 ## $.util.codec API
+ Represents the codec namespace with its fields.
 ### Reference
 
 * SAP Help
