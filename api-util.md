@@ -39,6 +39,9 @@ var convertedBuff = util.stringify(arrayBuffer); // return converted arrayBuffer
 
 > https://github.com/SAP/xsk/blob/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/util/util.xsjs
 
+* Integration Tests ❌
+
+### Wiki icons legend
 
 ✅ - Feature implemented and working as supposed. <br />
 :warning: - Feature partially implemented and needs to be finished. <br />
