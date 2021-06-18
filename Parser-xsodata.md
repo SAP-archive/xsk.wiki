@@ -177,3 +177,54 @@ For all the list of annotations check the official documentation [SAP OData Anno
 |:x:| | |FALSE|“false” if the association set connects entity sets for calculation view results and calculation view input parameters.|
 |:x:| |sap:deletable|TRUE|Default Value is true|
 |:x:| | |FALSE|“false” if the association set connects entity sets for calculation view results and calculation view input parameters.|
+
+- Supportable [OData Service-Definition Features](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/2.0.03/en-US/fda42888439142dc9984d3560bc68206.html)
+     
+| FEATURES              | SUPPORTED IN XSK | REMARKS |
+| ---------------------  | ---------------- |-----|
+| Aggregation            |   :x:     |
+| Association              |  :heavy_check_mark:     |DONE|
+| Key Specification     |  :heavy_check_mark:    |DONE|
+| Parameter Entity Sets |  :x:                 ||
+| Projection                |  :heavy_check_mark:   |DONE|
+
+| HANA TableType           | Dirigible supported type for odata|
+| -------------------- | - |
+| CALC VIEW            | :heavy_check_mark: |
+| GLOBAL TEMPORARARY   | :x: |
+| SHARED TEMPORARARY   | :x: |
+| NO LOGGING TEMPORARY | :x: |
+| SYNONYM              | :x: |
+| SYSTEM TABLE         | :x: |
+| TABLE                |  :heavy_check_mark: |
+| USER DEFINED         | :x: |
+| COLUMN VIEW         | :x: |
+| VIEW                 |  :heavy_check_mark: |
+| JOIN VIEW            | :x: |
+| OLAP VIEW            | :x: |
+| HIERARCHY VIEW       | :x: |
+
+- Supportable [XSODATA PARSER Conditions](https://help.sap.com/viewer/4505d0bdaf4948449b7f7379d24d0f0d/1.0.12/en-US/73a801f25cbf425994f22b06d3850591.html)
+
+|Conditions           | Implemented| Remarks|
+| -------------------- | - | - |
+| 1       | :heavy_check_mark: |
+| 2       | :heavy_check_mark: |
+| 3       | :heavy_check_mark: |
+| 4       | :heavy_check_mark: |
+| 5       | :heavy_check_mark: |
+| 6       |  :x: | can not be imlemented
+| 7       | :heavy_check_mark: |
+| 8       | :heavy_check_mark: |
+| 9       |  :x:| calculation views and analytic views processing
+| 10       |   :heavy_check_mark:  |
+| 11       |   :heavy_check_mark:  | calculation views and analytic views processing
+| 12       |  :heavy_check_mark:   |calculation views and analytic views processing
+
+-Xsodata do not handle Calculation Views
+
+| HANA TableType | Implemented Transformers|
+| -------------------- | - |
+| TABLE           | :heavy_check_mark: |
+| VIEW| :heavy_check_mark: |
+| CALC VIEW    | :x: |
