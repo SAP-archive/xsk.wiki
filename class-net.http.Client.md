@@ -63,7 +63,7 @@ $.response.setBody(JSON.stringify({"status": response.status, "cookies": co, "he
 |--------------|------|--------------------------------------------------------|:------:|
 | close() | void | Close the connection and decrement the sockets_per_request count. | ❌ |
 | getResponse() | $.web.WebResponse | Retrieve the response from the previously sent request synchronously/blocking. Throws an error if there is no valid response to return | ✅ |
-| sendRequestObjToDestination($.net.http.Request, $.net.http.Destination) | void | Send a new request object to the given destination. Throws an error if the request fails or the parameters are invalid. | ✅ |
+| request($.net.http.Request, $.net.http.Destination) | void | Send a new request object to the given destination. Throws an error if the request fails or the parameters are invalid. | ✅ |
 | request($.net.http.Request, url, proxy (optional)) | void | Send a request object to the given URL. Throws an error if the request fails or the parameters are invalid. | ✅ |
 | request(WebMethod ($.net.http), url, proxy (optional)) | void | Send a new request to the given URL, using the specified HTTP method. Throws an error if the request fails or the parameters are invalid. | ✅ |
 | setTimeout(timeout) | void | Sets the timeout for communication with the server. Throws an error if the parameter is not a numeric value. | ✅ |
