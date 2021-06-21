@@ -1,6 +1,6 @@
 ## $.net.http.Destination Class
 
-Returns the network destination with the given name. A network destination contains metadata, for example, host name and port number. A network destination can also contain custom properties.
+HTTP(s) destination that holds metadata, for example: host, port, useSSL. The destination can be retrieved from the database with $.net.http.readDestination.
 
 ### Reference
 
@@ -19,21 +19,6 @@ Returns the network destination with the given name. A network destination conta
 //create $.net.http.Destination by passing the package and file name of the config file
 var destination = new $.net.http.Destination("xsk", "config");
 ```
-
-* new Destination(package, objectName) - Throws an error if no valid network destination is found with the given name
-
-| Name	| Type | Argument | Description |
-|-------|------|----------|-------------|
-| package | string | required | The package where the destination is located. |
-| objectName | string | required | The name of the destination file. |
-
-* Coverage
-
-| Members      | Type | Description                                            | Status |
-|--------------|------|--------------------------------------------------------|:------:|
-| host | string | Property used to retrieve the host defined in a network destination | ❌ |
-| port | number | Property used to retrieve the port defined in a network destination | ❌ |
-
 
 * Issues
 
