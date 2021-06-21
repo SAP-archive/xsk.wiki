@@ -19,49 +19,52 @@ This HttpClient is equipped with a cookie database. If a previous response sent 
 * Sample usage:
 
 ```javascript
+let http = $.net.http;
+let response_prev = require('http/v4/response');
+
+/*
+Read service.xshttpdest inside the Demo package that contains:
+host=https://services.odata.org;
+pathPrefix=/V4/Northwind/Northwind.svc/;
+*/
+let dest = http.readDestination("Demo", "service");
+
 // create client
-var client = new $.net.http.Client();
-
-// where and what to send
-var dest = $.net.http.readDestination("testApp", "myDestination");
-var request = new $.net.http.Request($.net.http.GET, "/"); // new Request(METHOD, PATH)
-                                                           // the PATH will be prefixed by destination's pathPrefix, e.g. "/search?" on the request
-
+let client = new http.Client();
+let request = new http.Request(http.GET, "/"); // new Request(METHOD, PATH)
+// the PATH will be prefixed by destination's pathPrefix, e.g. "/search?" on the request
+// set the timeout in seconds
+client.setTimeout(10);
 // send the request and synchronously get the response
 client.request(request, dest);
-var response = client.getResponse();
-
+let response = client.getResponse();
 
 // get all the cookies and headers from the response
-var co = [], he = [];
-for(var c in response.cookies) {
+let co = [], he = [];
+for(let c in response.cookies) {
     co.push(response.cookies[c]);
 }
 
-for(var c in response.headers) {
+for(let c in response.headers) {
     he.push(response.headers[c]);
 }
 
 // get the body
-var body;
+let body;
 if(!response.body)
     body = "";
 else
-    body = response.body.asString();
+    body = response.body;
 
-// close the connection
-client.close();        // prevent socket leak - see xsengine.ini: [communication] - max_open_sockets_per_request
-
-// send the response as JSON
-$.response.contentType = "application/json";
-$.response.setBody(JSON.stringify({"status": response.status, "cookies": co, "headers": he, "body": body}));
+// check the contents of the response
+response_prev.println("status: " +response.status+ " cookies: " +co+ " headers: " +he+ " body: " +body);
 ```
 
 * Coverage
 
 | Methods      | Return Type | Description                                            | Status |
 |--------------|------|--------------------------------------------------------|:------:|
-| close() | void | Close the connection and decrement the sockets_per_request count. | ❌ |
+| close() | void | Close the connection. It is done automatically inside the HttpClientFacade. No need to call it explicitly! | ✅ |
 | getResponse() | $.web.WebResponse | Retrieve the response from the previously sent request synchronously/blocking. Throws an error if there is no valid response to return | ✅ |
 | request($.net.http.Request, $.net.http.Destination) | void | Send a new request object to the given destination. Throws an error if the request fails or the parameters are invalid. | ✅ |
 | request($.net.http.Request, url, proxy (optional)) | void | Send a request object to the given URL. Throws an error if the request fails or the parameters are invalid. | ✅ |
@@ -74,8 +77,9 @@ $.response.setBody(JSON.stringify({"status": response.status, "cookies": co, "he
 
 > https://github.com/SAP/xsk/issues/20
 
-* Unit Tests ❌
+* Unit Tests
 
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/http/http.xsjs
 
 * Integration Tests ❌
 
