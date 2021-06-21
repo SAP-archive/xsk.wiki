@@ -16,8 +16,18 @@ Request class to be used with HTTP client.
 * Sample usage:
 
 ```javascript
+let http = $.net.http;
+let response_prev = require('http/v4/response');
+
+let dest = http.readDestination("Demo", "service");
 // create client
-var request = new $.net.http.Request();
+let client = new http.Client();
+// create Request class with the HTTP method constants as a first argument and the path of the resource as a second
+let request = new http.Request(http.GET, "/"); // new Request(METHOD, PATH)
+// the PATH will be prefixed by destination's pathPrefix, e.g. "/search?" on the request
+
+// Use the Request class to send an http request with the net.http.Client class
+client.request(request, dest);
 ```
 
 * Coverage
@@ -44,8 +54,9 @@ var request = new $.net.http.Request();
 
 > https://github.com/SAP/xsk/issues/20
 
-* Unit Tests ❌
+* Unit Tests
 
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/http/http.xsjs
 
 * Integration Tests ❌
 
