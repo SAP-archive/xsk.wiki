@@ -20,8 +20,11 @@ var mail = new $.net.Mail();
 ```
 
 ```javascript
+let net = $.net;
+let response = require('http/v4/response');
+
 //create email from JS Object and send
-var mail = new $.net.Mail({
+let mail = new $.net.Mail({
     sender: {address: "sender@sap.com"},
     to: [{ name: "John Doe", address: "john.doe@sap.com", nameEncoding: "US-ASCII"}, {name: "Jane Doe", address: "jane.doe@sap.com"}],
     cc: ["cc1@sap.com", {address: "cc2@sap.com"}],
@@ -35,36 +38,38 @@ var mail = new $.net.Mail({
         encoding: "UTF-8",
     })]
 });
-var returnValue = mail.send();
-var response = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
 
-$.response.status = $.net.http.OK;
-$.response.contentType = "text/html";
-$.response.setBody(response);
+//return value is mocked as send is now a void method
+let returnValue = mail.send();
+let response_msg = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
+
+response.println(response_msg);
 ```
 
 ```javascript
-var mail = new $.net.Mail();
+let net = $.net;
+var response = require('http/v4/response');
+
+var mail = new net.Mail();
 mail.subject = "About what the email is."
 mail.subjectEncoding = "UTF-8";
 mail.sender = {address: "from@sap.com"};
 mail.to.push({name: "John Doe", address: "john.doe@sap.com", nameEncoding: "US-ASCII"});
 mail.cc = [{name: "Cc1", address: "cc1@recepient.com"}, {address: "cc2@recepient.com"}];
-mail.parts.push(new $.net.Mail.Part({type: $.net.Mail.Part.TYPE_TEXT, text: 'Text'}));
+mail.parts.push(new net.Mail.Part({type: net.Mail.Part.TYPE_TEXT, text: 'Text'}));
 
 var returnValue;
 var response = "";
 
 try {
+    //the return value is mocked as send is now a void method
     returnValue = mail.send();
 } catch(error) {
     response = "Error occurred:" + error.message;
 }
-response = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
+response_msg = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
 
-$.response.status = $.net.http.OK;
-$.response.contentType = "text/html";
-$.response.setBody(response);
+response.println(response_msg);
 ```
 
 * new Mail(MailObject)
@@ -84,7 +89,7 @@ $.response.setBody(response);
 | bcc | array | Property used for initializing "bcc" property of the mail. It is an array containing objects with three properties. The first one is the name of the person, the second one is the actual mail address, the third one is the name encoding ex. {name: "John Doe", address: "john.doe@sap.com", nameEncoding: "UTF-8"} or {name: "John Doe", address: "john.doe@sap.com"} or {address: "john.doe@sap.com"} or just "john.doe@sap.com". The name and the name encoding of the person can be skipped, but the mail address cannot. If 'address' property is not set, the mail won't be send at all. |    ✅   |
 | cc | array | Property used for initializing "cc" property of the mail. It is an array containing objects with three properties. The first one is the name of the person, the second one is the actual mail address, the third one is the name encoding ex. {name: "John Doe", address: "john.doe@sap.com", nameEncoding: "UTF-8"} or {name: "John Doe", address: "john.doe@sap.com"} or {address: "john.doe@sap.com"} or just "john.doe@sap.com". The name and the name encoding of the person can be skipped, but the mail address cannot. If 'address' property is not set, the mail won't be send at all. |    ✅   |
 | parts | array | Property used for initializing "parts" property of the mail. It is an array containing $.net.Mail.Part() objects. |    ✅   |
-| sender | object | Property used for initializing "sender" property of the mail. The object contains three properties. The first one is the name of the person, the second one is the actual mail address, the third one is the name encoding ex. {name: "John Doe", address: "john.doe@sap.com", nameEncoding: "UTF-8"} or {name: "John Doe", address: "john.doe@sap.com"} or {address: "john.doe@sap.com"} or just "john.doe@sap.com". The name and the name encoding of the person can be skipped, but the mail address cannot. If 'address' property is not set, the mail won't be send at all. The "sender" property is a mandatory field, if it is not set or is not set properly the mail won't be sent. |    ❌   |
+| sender | object | Property used for initializing "sender" property of the mail. The object contains three properties. The first one is the name of the person, the second one is the actual mail address, the third one is the name encoding ex. {name: "John Doe", address: "john.doe@sap.com", nameEncoding: "UTF-8"} or {name: "John Doe", address: "john.doe@sap.com"} or {address: "john.doe@sap.com"} or just "john.doe@sap.com". The name and the name encoding of the person can be skipped, but the mail address cannot. If 'address' property is not set, the mail won't be send at all. The "sender" property is a mandatory field, if it is not set or is not set properly the mail won't be sent. |    ✅   |
 | subject | string | Property used for initializing "subject" property of the mail. |    ✅   |
 | subjectEncoding | string | Property used for initializing "subjectEncoding" property of the mail. It is the encoding of the subject. If this property is not set, the default value is "UTF-8". |    ✅   |
 | to | array | Property used for initializing "to" property of the mail. It is an array containing objects with three properties. The first one is the name of the person, the second one is the actual mail address, the third one is the name encoding ex. {name: "John Doe", address: "john.doe@sap.com", nameEncoding: "UTF-8"} or {name: "John Doe", address: "john.doe@sap.com"} or {address: "john.doe@sap.com"} or just "john.doe@sap.com". The name and the name encoding of the person can be skipped, but the mail address cannot. If 'address' property is not set, the mail won't be send at all. |    ✅   |
@@ -98,8 +103,9 @@ $.response.setBody(response);
 
 > https://github.com/SAP/xsk/issues/19
 
-* Unit Tests ❌
+* Unit Tests
 
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/net/net.xsjs
 
 * Integration Tests ❌
 
