@@ -23,11 +23,12 @@ let net = $.net;
 | Classes      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
 | [Mail](class-net.Mail) | Class for constructing and sending multipart emails.     |    ✅   |
-| [SMTPConnection](class-net.SMTPConnection) | Class for sending $.net.Mail objects via SMTP connection.                      |    ❌   |
+| [SMTPConnection](class-net.SMTPConnection) | Class for sending $.net.Mail objects via SMTP connection.                      |    ✅   |
+| [Destination](class-net.Destination) | Contains metadata, for example, host name and port number.                      |    ✅   |
 
 | Members    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
-| http| Provides access to the http API. |    :warning:   |
+| http| Provides access to the http API. |    ✅   |
 
 * Namespaces -> htttp
 
@@ -94,8 +95,9 @@ let net = $.net;
 
 > https://github.com/SAP/xsk/issues/19
 
-* Unit Tests ❌
+* Unit Tests
 
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/net/net.xsjs
 
 * Integration Tests ❌
 
