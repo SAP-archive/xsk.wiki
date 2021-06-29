@@ -25,13 +25,33 @@ response.println("Fatal logging enabled: " +trace.isFatalEnabled());
 response.println("Info logging enabled: " +trace.isInfoEnabled());
 response.println("Warning logging enabled: " +trace.isWarningEnabled());
 
-// If the trace method is enabled, it will print the message in the "Console" tab
-trace.debug("Debug message!");
-trace.error("Error message!");
-trace.error("Fatal message!");
-trace.info("Info message!");
-trace.warning("Warning message!");
+// Use the trace methods according to their availability in the "Console" tab
+if (trace.isDebugEnabled()) {
+    trace.debug("Debug message!");
+}
+if (trace.isErrorEnabled()) {
+    trace.error("Error message!");
+}
+if (trace.isFatalEnabled()) {
+    trace.error("Fatal message!");
+}
+if (trace.isInfoEnabled()) {
+    trace.info("Info message!");
+}
+if (trace.isWarningEnabled()) {
+    trace.warning("Warning message!");
+}
 ```
+
+* Environment variables
+
+| Name    | Description                                                     | Default value |
+|------------|-----------------------------------------------------------------|:--------:|
+| XSK_LOG_DEBUG_ENABLED | Enables debug level logging. |   true   |
+| XSK_LOG_ERROR_ENABLED | Enables error level logging. |    true    |
+| XSK_LOG_FATAL_ENABLED | Enables fatal level logging. |    true    |
+| XSK_LOG_INFO_ENABLED | Enables log level logging. |    true    |
+| XSK_LOG_WARNING_ENABLED | Enables warning level logging. |    true    |
 
 * Coverage
 
