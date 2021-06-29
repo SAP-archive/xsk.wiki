@@ -25,22 +25,12 @@ response.println("Fatal logging enabled: " +trace.isFatalEnabled());
 response.println("Info logging enabled: " +trace.isInfoEnabled());
 response.println("Warning logging enabled: " +trace.isWarningEnabled());
 
-// Use the trace methods according to their availability in the "Console" tab
-if (trace.isDebugEnabled()) {
-    trace.debug("Debug message!");
-}
-if (trace.isErrorEnabled()) {
-    trace.error("Error message!");
-}
-if (trace.isFatalEnabled()) {
-    trace.error("Fatal message!");
-}
-if (trace.isInfoEnabled()) {
-    trace.info("Info message!");
-}
-if (trace.isWarningEnabled()) {
-    trace.warning("Warning message!");
-}
+// If the trace method is enabled, it will print the message in the "Console" tab
+trace.debug("Debug message!");
+trace.error("Error message!");
+trace.error("Fatal message!");
+trace.info("Info message!");
+trace.warning("Warning message!");
 ```
 
 * Environment variables
