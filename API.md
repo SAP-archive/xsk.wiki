@@ -10,3 +10,4 @@
 * [$.import](api-import)
 * [$.util](api-util)
 * [$.util.codec](api-util.codec)
+* [$.hdb](api-hdb)
