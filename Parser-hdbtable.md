@@ -34,6 +34,8 @@ COLUMN TABLE "MYSCHEMA::MYTABLE" (
 
 * Parser specific details
 
+**Parser do not allow duplicate properties.**
+
 The order of the table's properties, as well as column's and index's properties is not taken into account when table definition is parsed. 
 Exception will be thrown if a property is defined more than once in the *.hdbtable file. Also, additional exception will be thrown in case a mandatory field is missing.
 
