@@ -56,6 +56,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
   * [$.import](api-import)
   * [$.util](api-util)
   * [$.util.codec](api-util.codec)
+  * [$.hdb](api-hdb)
 
 * [Samples](Samples)
   * non-HDI related
