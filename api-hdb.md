@@ -57,13 +57,13 @@ response.close();
 
 ### Coverage
 
-#### $.db
+#### $.hdb
 
 | Method      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
 | getConnection()         | Returns a connection to the database        |   ✅ |
 
-#### $.db.Connection
+#### $.hdb.Connection
 
 | Method| Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
@@ -75,6 +75,77 @@ response.close();
 | rollback()| Rolls back the changes.                        |     :warning:  |
 | setAutoCommit(enable)| Changes the auto-commit flag of the connection                        |     :warning:   |
 
+#### $.hdb.ResultSet()
+
+
+| Members| Description                                            | Type |
+|--------------|--------------------------------------------------------|:--------:|
+| lenght | The number of rows in the $.hdb.ResultSet object|    number  |
+| metadata | Returns the ResultSetMetaData from $.hdb.ResultSet object.|    ResultSetMetaData  |
+
+| Method| Description                                            | Type |
+|--------------|--------------------------------------------------------|:--------:|
+| getIterator() | Returns an iterator over this result set.|   ResultSetIterator|
+
+#### $.hdb.ResultSetIterator
+
+| Method| Description                                            | Type |
+|--------------|--------------------------------------------------------|:--------:|
+| next() | Checks if the underlying $.hdb.ResultSet has more rows and sets the value of the iterator to the next row if it exists.|   Boolean|
+| value() | Returns the current row that the iterator's value is set to. Should always be called after a call to next();|  `Row of a $.hdb.ResultSet.`|
+
+#### $.hdb.ResultSetMetaData
+ Represents the metadata of a result set.
+
+| Members| Description                                            | Type |
+|--------------|--------------------------------------------------------|:--------:|
+| column | Returns an array of $.hdb.ColumnMetadata objects, each of which represents the metadata for a particular column.|    Array  |
+
+ ### $.hdb. ColumnMetadata
+Represents the metadata of a single column from a result set.
+
+* Sample usage:
+```javascript
+var conn = $.hdb.getConnection();
+conn.executeUpdate('CREATE SCHEMA EXAMPLE');
+conn.executeUpdate('CREATE TABLE EXAMPLE.TEST_METADATA( TINT TINYINT NOT NULL, FLOAT FLOAT )');
+conn.executeUpdate('INSERT INTO EXAMPLE.TEST_METADATA VALUES(12, 34.5)');
+conn.commit();
+var resultSet = conn.executeQuery('SELECT * FROM EXAMPLE.TEST_METADATA');
+var columnsMetadata = resultSet.metadata.columns;
+var columnCount = columnsMetadata.length;
+var body = "";
+for(var i = 0; i < columnCount; i++) {
+    body += "Column " + (i + 1) + " metadata:\n";
+    body += "  Catalog name: " + columnsMetadata[i].catalogName + "\n";
+    body += "  Display size: " + columnsMetadata[i].displaySize + "\n";
+    body += "  Label:        " + columnsMetadata[i].label + "\n";
+    body += "  Name:         " + columnsMetadata[i].name + "\n";
+    body += "  Type:         " + columnsMetadata[i].type + "\n";
+    body += "  Type name:    " + columnsMetadata[i].typeName + "\n";
+    body += "  Precision:    " + columnsMetadata[i].precision + "\n";
+    body += "  Scale:        " + columnsMetadata[i].scale + "\n";
+    body += "  Table name:   " + columnsMetadata[i].tableName + "\n";
+    body += "  Is nullable:  " + (columnsMetadata[i].isNullable ? "true" : "false") + "\n\n";
+}
+
+conn.executeUpdate('DROP TABLE EXAMPLE.TEST_METADATA');
+conn.executeUpdate('DROP SCHEMA EXAMPLE');
+$.response.contentType = "text/plain";
+$.response.setBody(body);
+```
+
+| Members| Description                                            | Type |
+|--------------|--------------------------------------------------------|:--------:|
+| catalogName | Returns the column's catalog name.|    String  |
+| displaySize | Returns the column's display size.|    Number  |
+| isNullable | Returns true if the column is nullable and false otherwise.|    Number  |
+| label | Returns the column's label.|    String  |
+| precision | Returns the column's name.|    String  |
+| scale | Returns the column's scale.|    String  |
+| tableName | Returns the name of the table to which the column belongs.|    String  |
+| type | Returns the column's type.|    String  |
+| typeName | Returns the column's type name.|    `$.hdb.types`  |
 
 
 
