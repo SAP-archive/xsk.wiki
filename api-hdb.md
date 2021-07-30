@@ -14,48 +14,66 @@ This namespace provides means for seamless HANA database access. It is intended 
 
 * Sample usage:
 ```javascript
-var hdb = $.hdb;
+var db = $.hdb;
 var response = require('http/v4/response');
-var conn = hdb.getConnection();
 
-conn.executeUpdate('CREATE SCHEMA EXAMPLE');
-conn.executeUpdate("CREATE TABLE EXAMPLE.TEST_METADATA( ID INT NOT NULL, WEIGHT FLOAT)");
-conn.executeUpdate("INSERT INTO EXAMPLE.TEST_METADATA (ID, WEIGHT) VALUES(14, 45.7)");
-conn.commit();
-var resultSet = conn.executeQuery('SELECT * FROM EXAMPLE.TEST_METADATA');
-var columnsMetadata = resultSet.metadata.columns;
-var columnCount = columnsMetadata.length;
-var body = "";
-for (var i = 0; i < columnCount; i++) {
-	body += "Column " + (i + 1) + " metadata:\n";
-	body += "  Catalog name: " + columnsMetadata[i].catalogName + "\n";
-	body += "  Display size: " + columnsMetadata[i].displaySize + "\n";
-	body += "  Label:        " + columnsMetadata[i].label + "\n";
-	body += "  Name:         " + columnsMetadata[i].name + "\n";
-	body += "  Type:         " + columnsMetadata[i].type + "\n";
-	body += "  Type name:    " + columnsMetadata[i].typeName + "\n";
-	body += "  Precision:    " + columnsMetadata[i].precision + "\n";
-	body += "  Scale:        " + columnsMetadata[i].scale + "\n";
-	body += "  Table name:   " + columnsMetadata[i].tableName + "\n";
-	body += "  Is nullable:  " + (columnsMetadata[i].isNullable ? "true" : "false") + "\n\n";
+var tableName = "CARS";
+
+try {
+    var connection = db.getConnection();
+
+    // Make sure to create the table only once
+    connection.executeUpdate("CREATE TABLE " + tableName + " (MAKE varchar(255), MODEL varchar(255))");
+
+    var rows = connection.executeUpdate("INSERT INTO " + tableName +  
+                                                      " (MAKE, MODEL) VALUES ('BMW', '325'), ('HONDA', 'ACCORD');");
+    response.println("Query OK, " + rows + " rows affected\n");
+
+ var result = connection.executeQuery('SELECT * FROM '+ tableName);
+ var iterator = result.getIterator();
+ var metadata = result.metadata.columns;
+ var columnCount = metadata.length;
+ var totalText ="";
+ 
+ while(iterator.next()) {
+    var currentRow = iterator.value();
+    var text = "\n" + metadata[0].name + ": "+ currentRow[metadata[0].name] + "\n" + metadata[1].name+ ": "+ currentRow[metadata[1].name] + "\n";
+    response.println(text);
 }
 
-conn.executeUpdate('DROP TABLE EXAMPLE.TEST_METADATA');
-conn.executeUpdate('DROP SCHEMA EXAMPLE');
-response.contentType = "text/plain";
-response.println(body);
 
+} catch(e) {
+    connection.rollback();
+    response.println("Transaction was rolled back: " + e.message);
+} finally {
+       connection.close();
+}
+
+response.flush();
+response.close();
 ```
 
 > 
 
 ### Coverage
 
-#### $.hdb
+#### $.db
 
 | Method      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| getConnection()         | Returns a connection to the database        |   ✅   |
+| getConnection()         | Returns a connection to the database        |   ✅ |
+
+#### $.db.Connection
+
+| Method| Description                                            | Status |
+|--------------|--------------------------------------------------------|:--------:|
+| close() | Closes the connection.                              |    :warning:   |
+| commit()| Commits the changes. |   :warning:   |
+| isClosed()| Checks if the connection is closed.                        |    :warning:   |
+| executeQuery(query, arguments(optional))| Executes a database query. The query string is prepared and the additional arguments are applied as statement parameters, before the statement is executed.                |    ✅   |
+| executeUpdate(statement, arguments(optional))| Executes a SQL statement, which changes the database state. SELECT and CALL statements are not allowed here. The query string is prepared and the additional arguments are applied as statement parameters, before the statement is executed.                    |      ✅  |
+| rollback()| Rolls back the changes.                        |     :warning:  |
+| setAutoCommit(enable)| Changes the auto-commit flag of the connection                        |     :warning:   |
 
 
 
