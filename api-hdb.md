@@ -63,6 +63,191 @@ response.close();
 |--------------|--------------------------------------------------------|:--------:|
 | getConnection()         | Returns a connection to the database        |   ✅ |
 
+### Members
+| Members| Description                                            | Type |
+|--------------|--------------------------------------------------------|:--------:|
+| isolation | Constants that represent the isolation levels for a transaction|      |
+|types | Set of constants of the database column types. The JavaScript Type column below describes the implicit Database to JavaScript type convertions performed by the $.hdb API|     |
+
+#### Isolation Properties
+
+| Name| Type                                            | Default |
+|--------------|--------------------------------------------------------|:--------:|
+| READ_COMITTED| number|2      |
+|REPEATABLE_READ	| number|4     |
+| SERIALIZABLE | number|8    |
+
+#### Types
+<table class="props">
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>JavaScript Type</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="name">TINYINT</code></td>
+<td>1</td>
+<td>Number</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">SMALLINT</code></td>
+<td>2</td>
+<td>Number</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">INTEGER</code></td>
+<td>3</td>
+<td>Number</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">BIGINT</code></td>
+<td>4</td>
+<td>ctypes.Int64</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">DECIMAL</code></td>
+<td>5</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">REAL</code></td>
+<td>6</td>
+<td>Number</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">DOUBLE</code></td>
+<td>7</td>
+<td>Number</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">CHAR</code></td>
+<td>8</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">VARCHAR</code></td>
+<td>9</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">NCHAR</code></td>
+<td>10</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">NVARCHAR</code></td>
+<td>11</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">BINARY</code></td>
+<td>12</td>
+<td>ArrayBuffer</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">VARBINARY</code></td>
+<td>13</td>
+<td>ArrayBuffer</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">DATE</code></td>
+<td>14</td>
+<td>Date</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">TIME</code></td>
+<td>15</td>
+<td>Date</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">TIMESTAMP</code></td>
+<td>16</td>
+<td>Date</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">CLOB</code></td>
+<td>25</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">NCLOB</code></td>
+<td>26</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">BLOB</code></td>
+<td>27</td>
+<td>ArrayBuffer</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">SMALLDECIMAL</code></td>
+<td>47</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">TEXT</code></td>
+<td>51</td>
+<td>ArrayBuffer</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">SHORTTEXT</code></td>
+<td>52</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">ALPHANUM</code></td>
+<td>55</td>
+<td>String</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">SECONDDATE</code></td>
+<td>62</td>
+<td>Date</td>
+<td></td>
+</tr>
+<tr>
+<td><code class="name">ST_GEOMETRY</code></td>
+<td>74</td>
+<td>ArrayBuffer</td>
+<td>consider using SQL's ST_asGeoJSON() on ST_GEOMETRY columns for easy consumption</td>
+</tr>
+<tr>
+<td><code class="name">ST_POINT</code></td>
+<td>75</td>
+<td>ArrayBuffer</td>
+<td>consider using SQL's ST_asGeoJSON() on ST_POINT columns for easy consumption</td>
+</tr>
+</tbody>
+</table>
+
+
 #### $.hdb.Connection
 
 | Method| Description                                            | Status |
