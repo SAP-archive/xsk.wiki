@@ -80,6 +80,12 @@ Represents the web api namespace which is related to the [`$.request`](api-reque
 
 > https://github.com/SAP/xsk/issues/22
 
+### Wiki icons legend
+
+✅ - Feature implemented and working as supposed. <br />
+:warning: - Feature partially implemented and needs to be finished. <br />
+❌ - Feature not implemented yet.
+
 
 
 
