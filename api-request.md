@@ -77,9 +77,9 @@ if(/\/?users$/.test($.request.queryPath)) {
 | body         | The body of the request.                               |    ✅   |
 | contentType  | The content type of the entity.                        |    ✅   |
 | cookies      | The cookies associated with the entity.                |    ✅   |
-| entities     | The sub-entities of the entity.                        |    ❌   |
+| entities     | The sub-entities of the entity.                        |    ✅   |
 | headers      | The headers of the entity.                             |    ✅   |
-| language     | Language of the request in IETF (BCP 47) format.       |    ❌   |
+| language     | Language of the request in IETF (BCP 47) format.       |    ✅   |
 | method       | The HTTP method of the incoming HTTP request.          |    ✅   |
 | parameters   | The parameters of the entity.                          |    ✅   |
 | path         | The URL path specified in the request.                 |    ✅   |
@@ -93,7 +93,9 @@ if(/\/?users$/.test($.request.queryPath)) {
 
 > https://github.com/SAP/xsk/issues/12
 
-* Unit Tests ❌
+* Unit Tests ⚠️ 
+
+https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/request/request.xsjs
 
 * Integration Tests ❌
 
