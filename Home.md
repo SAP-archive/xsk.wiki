@@ -47,6 +47,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
     * [xsodata](Parser-xsodata)
 * [API](API)
   * [$.db](api-db)
+  * [$.web](api-web)
   * [$.request](api-request)
   * [$.response](api-response)
   * [$.session](api-session)
