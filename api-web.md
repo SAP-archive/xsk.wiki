@@ -45,9 +45,36 @@ Represents the web api namespace which is related to the `$.request` and `$.resp
 | set(name, value)  | Sets the value for a given name. |    ✅   |
 
 > `WebEntityRequest`
+
+| Members      | Description                                            | Status |
+|--------------|--------------------------------------------------------|:--------:|
+| body         | The body of the entity request.                              |    ✅   |
+| contentType  | The content type of the entity request.                        |    ✅   |
+| cookies      | The cookies associated with the entity request.                |    ✅   |
+| entities     | The sub-entities of the entity request.                        |    ✅   |
+| headers      | The headers of the entity request.                             |    ✅   |
+| parameters   | The parameters of the entity request.    |    ✅   |
+
+| Methods    | Description                                                     | Status |
+|------------|-----------------------------------------------------------------|:--------:|
+| setBody(body)  | Sets the body of the entity.                                    |    ❌   |
+
 > `WebEntityResponse`
-> `WebRequest`
-> `WebResponse`
+
+| Members      | Description                                            | Status |
+|--------------|--------------------------------------------------------|:--------:|
+| body         | The body of the entity response.                              |    ✅   |
+| contentType  | The content type of the entity response.                        |    ✅   |
+| entities     | The sub-entities of the entity response.                        |    ✅   |
+| headers      | The headers of the entity response.                             |    ✅   |
+
+| Methods    | Description                                                     | Status |
+|------------|-----------------------------------------------------------------|:--------:|
+| setBody(body)  | Sets the body of the entity.                                    |    ❌   |
+
+> [`WebRequest`](api-request)
+
+> [`WebResponse`](api-response)
 
 * Issues
 
