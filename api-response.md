@@ -53,23 +53,23 @@ if ($.request.method === $.net.http.GET) {
 | Members      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
 | body         | The body of the response.                              |    ✅   |
-| cacheControl | Easy access to the cache control header of the entity. |    ❌   |
-| contentType  | The content type of the entity.                        |    :warning:   |
-| cookies      | The cookies associated with the entity.                |    ❌   |
-| entities     | The sub-entities of the entity.                        |    ❌   |
+| cacheControl | Easy access to the cache control header of the entity. |    ✅   |
+| contentType  | The content type of the entity.                        |    ✅   |
+| cookies      | The cookies associated with the entity.                |    ✅   |
+| entities     | The sub-entities of the entity.                        |    ✅   |
 | headers      | The headers of the entity.                             |    ✅   |
-| status       | The HTTP status code of the outgoing HTTP response.    |    :warning:   |
+| status       | The HTTP status code of the outgoing HTTP response.    |    ✅   |
 
 | Methods    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
-| setBody()  | Sets the body of the entity.                                    |    :warning:   |
-| followUp() | Enable running a follow up job that executes in the background. |    ❌   |
+| setBody()  | Sets the body of the entity.                                    |    ✅   |
+| followUp() | Enable running a follow up job that executes in the background. |    ✅   |
 
 * Issues
 
 > https://github.com/SAP/xsk/issues/13
 
-* Unit Tests
+* Unit Tests ⚠️ 
 
 > https://github.com/SAP/xsk/tree/main/modules/engines/engine-xsjs/src/test/resources/test/xsk/response/response.xsjs
 
