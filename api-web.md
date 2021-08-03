@@ -1,6 +1,6 @@
 ## $.web API
 
-Represents the web api namespace which is related to the `$.request` and `$.response` APIs.
+Represents the web api namespace which is related to the [`$.request`](api-request) and [`$.response`](api-response) APIs.
 
 ### Reference
 
