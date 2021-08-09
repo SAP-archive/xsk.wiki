@@ -73,3 +73,8 @@ Provide XS Classic compatibility development tools and runtime stack for existin
 
 * [Release Process](Release-Process)
 * [Release Notes](Release-Notes)
+
+
+### Projects migration
+* [Multiple Schema Concept](Multiple-Schema-Concept)
+
