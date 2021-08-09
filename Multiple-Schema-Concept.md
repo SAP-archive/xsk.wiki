@@ -22,10 +22,8 @@ This concept is supported for:
 
 | Operation     | Artifact | First Option Supported | Second option Supported | Comment |
 |---------------|----------|------------------------|-------------------------|---- |
-| Create/Delete | Table    |       :x:              |    :heavy_check_mark:   | |
-| Update        | Table    |       :x:              |     :x:                 | |
-| Create/Delete | View     |       :x:              |    :heavy_check_mark:   | |
-| Update        | View     |       :x:              |    :heavy_check_mark:   | there is no update operation, the view is dropped and then recreated  |
+| Create/Delete/Update | Table    |       :x:              |    :heavy_check_mark:   | |
+| Create/Delete/Update        | View     |       :x:              |    :heavy_check_mark:   | there is no update operation, the view is dropped and then recreated  |
 | Create/Delete/Update | Procedure|       :x:              |    :x:   | |
 | Create/Delete/Update | Functions|       :x:              |    :x:   | |
 
