@@ -1,6 +1,3 @@
-# Cheat Sheet
-
-
 - [Docker Build & Push](#docker-build--push)
 - [Clean up XSK database](#clean-up-xsk-database)
 - [Chrome Extensions](#chrome-extensions)
