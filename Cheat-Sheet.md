@@ -1,19 +1,10 @@
 # Cheat Sheet
 
-- [Integration Tests](#integration-tests)
+
 - [Docker Build & Push](#docker-build--push)
 - [Clean up XSK database](#clean-up-xsk-database)
-
-## Integration Tests
-
-- Main focus is to test against **PostgreSQL**, **MySQL** and **SAP HANA Cloud**.
-- There is a specific name pattern for each integration test (ending in ITTest).
-- The **itests** profile is to be run as follows:
-    ```
-    mvn verify -Pitests "-Dhana.url=jdbcUrl" "-Dhana.username=jdbcUsername" "-Dhana.password=jdbcPassword"
-    ```
-    > _**Note** that you have to provide the credentials of your own HANA Cloud instance and more importantly to wrap them in quotes! Otherwise you might not be able to connect to the db instance due some special characters in respective db properties._
-
+- [Chrome Extensions](#chrome-extensions)
+- [Integration Tests](#integration-tests)
 
 ## Docker Build & Push
 
@@ -104,3 +95,18 @@ DROP TABLE XSK_SECURE_STORE_LIST;
 DROP TABLE XSK_SECURITY_ACCESS;
 DROP TABLE XSK_TABLE_IMPORT_TO_CSV;
 ```
+
+## Chrome Extensions
+
+To Visualize XML install chrome extension [xml-tree](https://chrome.google.com/webstore/detail/xml-tree/gbammbheopgpmaagmckhpjbfgdfkpadb)
+It will be used when showing xml related data, for example as `*.xsodata`.
+
+## Integration Tests
+
+- Main focus is to test against **PostgreSQL**, **MySQL** and **SAP HANA Cloud**.
+- There is a specific name pattern for each integration test (ending in ITTest).
+- The **itests** profile is to be run as follows:
+    ```
+    mvn verify -Pitests "-Dhana.url=jdbcUrl" "-Dhana.username=jdbcUsername" "-Dhana.password=jdbcPassword"
+    ```
+    > _**Note** that you have to provide the credentials of your own HANA Cloud instance and more importantly to wrap them in quotes! Otherwise you might not be able to connect to the db instance due some special characters in respective db properties._
