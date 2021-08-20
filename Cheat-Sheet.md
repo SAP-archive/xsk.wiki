@@ -1,7 +1,19 @@
 # Cheat Sheet
 
+- [Integration Tests](#integration-tests)
 - [Docker Build & Push](#docker-build--push)
 - [Clean up XSK database](#clean-up-xsk-database)
+
+## Integration Tests
+
+- Main focus is to test against **PostgreSQL**, **MySQL** and **SAP HANA Cloud**.
+- There is a specific name pattern for each integration test (ending in ITTest).
+- The **itests** profile is to be run as follows:
+    ```
+    mvn verify -Pitests "-Dhana.url=jdbcUrl" "-Dhana.username=jdbcUsername" "-Dhana.password=jdbcPassword"
+    ```
+    > _**Note** that you have to provide the credentials of your own HANA Cloud instance and more importantly to wrap them in quotes! Otherwise you might not be able to connect to the db instance due some special characters in respective db properties._
+
 
 ## Docker Build & Push
 
