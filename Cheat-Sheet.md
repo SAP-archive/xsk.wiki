@@ -1,5 +1,40 @@
 # Cheat Sheet
 
+## Docker Build & Push
+
+- Local:
+
+    ```
+    cd releng/server
+    docker build -t dirigiblelabs/xsk .
+    docker push dirigiblelabs/xsk
+    ```
+
+- Cloud Foundry:
+
+    ```
+    cd releng/sap-cf
+    docker build -t dirigiblelabs/xsk-cf .
+    docker push dirigiblelabs/xsk-cf
+    ```
+
+- Kyma:
+
+    ```
+    cd releng/sap-kyma
+    docker build -t dirigiblelabs/xsk-kyma . 
+    docker push dirigiblelabs/xsk-kyma
+    ```
+
+- Developer - if you want to use a HotSwap enabled JDK:
+
+    ```
+    cd releng/developer
+    docker build -t dirigiblelabs/xsk --build-arg JDK_TYPE=hotswap-jdk --build-arg USE_HOTSWAP_JDK .
+    ```
+
+    > Using a HotSwap enabled JVM like TravaOpenJDK enables you to patch Java code while still debugging. Additional info if using IntelliJ could be found [here](https://www.jetbrains.com/help/idea/altering-the-program-s-execution-flow.html#reload_classes). Have in mind the HotSwap limitations described there should not exist in the XSK as the hotswap-jdk configuration in Docker uses a Dynamic Code Evolution VM by default.
+
 ## Clean up XSK database
 
 ```sql
