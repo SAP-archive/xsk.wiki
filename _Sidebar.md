@@ -1,4 +1,7 @@
 ## [Home](https://github.com/SAP/xsk/wiki/)
+## Project
+* [Readiness](Readiness)
+* [Limitations](Limitations)
 ## Architecture
 * [Parsers](Parsers)
 * [API](API)
