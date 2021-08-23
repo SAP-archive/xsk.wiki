@@ -23,6 +23,11 @@ Provide XS Classic compatibility development tools and runtime stack for existin
 * Dev Process: GitHub Kanban - https://github.com/SAP/xsk/projects/1
 * Slack channel: https://eclipse-dirigible.slack.com/archives/C01MV5PCF7X
 
+### Project
+
+* [Readiness](Readiness)
+* [Limitations](Limitations)
+
 ### Architecture
 
 * [Parsers](Parsers)
