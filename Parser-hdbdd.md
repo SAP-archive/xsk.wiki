@@ -5,7 +5,9 @@ The information on how to develop the design-time data-persistence model for an 
 ### Reference
 
 #### Parser specific details
-The following words are **_key symbols_** and they are case insensitive: _**key, namespace, as, entity, type, hana, context, using, assiciation, to, on**_
+The following words are **_key symbols_** and they are 
+- case insensitive: _**key, namespace, entity, context, using, assiciation**_
+- case sensitive: _**as, type, hana, to, on**_
 
 
 
