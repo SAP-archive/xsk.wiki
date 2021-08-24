@@ -39,7 +39,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
     * [hdbschema](Parser-hdbschema)
     * hdbti
     * [hdbsynonym](Parser-hdbsynonym)
-    * hdbdd
+    * [hdbdd](Parser-hdbbb)
     * [hdbsequence](Parser-hdbsequence)
     * calculationview
     * hdbcalculationview
