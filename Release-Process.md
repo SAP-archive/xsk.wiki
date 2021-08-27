@@ -1,5 +1,34 @@
 ## Release Process
 
+Pre-release
+---
+
+Triggering the `Pre-release` action is useful for test & development purposes.
+
+> _**Note:** The output artefacts (`Docker images`, `Buildpacks` and `Helm charts`) will be overridden by the `Release` action. No other release artefacts are published (`*.jar`, `*.war`, `Release Notes`, etc.)._
+
+1. Pull the latest changes:
+
+    ```
+    git pull
+    ```
+
+1. Trigger the GitHub [Pre-release](https://github.com/sap/xsk/actions/workflows/pre-release.yml) action:
+
+    ```
+    git tag pre1.0.0
+    git push origin pre1.0.0
+    ```
+
+1. Drop the pre-release tag
+
+    ```
+    git tag -d pre5.4.0
+    git push --delete origin pre5.4.0
+    ```
+
+Release
+---
 1. Change Version for Release:
 
     ```
