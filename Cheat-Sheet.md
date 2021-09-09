@@ -104,7 +104,7 @@ It will be used when showing xml related data, for example as `*.xsodata`.
 - There is a specific name pattern for each integration test (ending in ITTest).
 - The **itests** profile is to be run as follows:
     ```
-    mvn verify -Pitests "-Dhana.url=jdbcUrl" "-Dhana.username=jdbcUsername" "-Dhana.password=jdbcPassword"
+    mvn verify -P itests -Dhana.url="jdbcUrl" -Dhana.username="jdbcUsername" -Dhana.password="jdbcPassword"
     ```
     > _**Note** that you have to provide the credentials of your own HANA Cloud instance and more importantly to wrap them in quotes! Otherwise you might not be able to connect to the db instance due some special characters in respective db properties._
 
