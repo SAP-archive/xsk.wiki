@@ -136,19 +136,18 @@ You use a DU to transport the design-time objects that are stored in the SAP HAN
 
 ### Procedure
 
-1. Open SAP HANA Application Lifecycle Management.
+**1. Open SAP HANA Application Lifecycle Management.**
 SAP HANA Application Lifecycle Management is available on the SAP HANA XS Web server at the following URL: http://<WebServerHost>:80<SAPHANAinstance>/sap/hana/XS/lm
 
 ![](https://user-images.githubusercontent.com/12174161/132681639-6b26dd88-f2ca-43c2-858e-ce3bef2155d3.png)
 
-2. Choose the PRODUCTS tab.
+**2. Choose the PRODUCTS tab.**
    Choose the Delivery Units tab.
 
    Choose Create.
 
-    ![](https://user-images.githubusercontent.com/12174161/132681635-408a0e35-7dac-4945-8fe3-9ee23c6552ec.png)
-
    The New Delivery Unit dialog box appears.
+![](https://user-images.githubusercontent.com/12174161/132681635-408a0e35-7dac-4945-8fe3-9ee23c6552ec.png)
 
    Enter details for the new DU.
 
@@ -160,7 +159,7 @@ SAP HANA Application Lifecycle Management is available on the SAP HANA XS Web se
 
    The field is mandatory and you must follow strict naming conventions, for example, use capital letters.
 
-   * Vendor
+  * Vendor
 
    This field is mandatory. However, you cannot enter a vendor here; the box is populated by the value you enter when defining the vendor in the SETTINGS tab.
 
