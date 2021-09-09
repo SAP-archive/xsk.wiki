@@ -108,10 +108,10 @@ It will be used when showing xml related data, for example as `*.xsodata`.
     ```
     > _**Note** that you have to provide the credentials of your own HANA Cloud instance and more importantly to wrap them in quotes! Otherwise you might not be able to connect to the db instance due some special characters in respective db properties._
 
-- To find more details about an `Insufficient Privileges Error` execute the following stored procedure:,
+- To find more details about an `Insufficient Privileges Error` execute the following stored procedure:
 
     ```sql
     call SYS.GET_INSUFFICIENT_PRIVILEGE_ERROR_DETAILS ('<ERROR-GUID>', ?) 
     ```
 
-    > _**Note:** Replace the `<ERROR-GUID>` placeholder._
+    > _**Note:** Before executing the command, replace the `<ERROR-GUID>` placeholder._
