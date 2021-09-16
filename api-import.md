@@ -18,7 +18,8 @@ in xsk:
 ```
 root/
 |-- sap
-     |--myapp
+    |--import.xsjs
+    |--myapp
           |--lib
              |--math.xsjslib
 ```
