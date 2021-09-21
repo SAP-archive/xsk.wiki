@@ -49,6 +49,8 @@ Provide XS Classic compatibility development tools and runtime stack for existin
     * xssecurestore
     * xshttpdest
     * xsjob
+    * xsjs
+    * xsjslib
     * [xsodata](Parser-xsodata)
 * [API](API)
   * [$.db](api-db)
