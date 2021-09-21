@@ -18,4 +18,6 @@
     * xssecurestore
     * xshttpdest
     * xsjob
+    * xsjs
+    * xsjslib
     * [xsodata](Parser-xsodata)
