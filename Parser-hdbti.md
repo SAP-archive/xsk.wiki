@@ -23,6 +23,7 @@ The information on how to develop the design-time data-persistence model for an 
 
             {
                 table = "sap.ti2.demo::myTable";
+                schema = "mySchema";
                 file = "sap.ti2.demo:myData2.csv";
                 header = false;
                 delimField = ";";
