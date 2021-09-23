@@ -38,7 +38,7 @@ The information on how to develop the design-time data-persistence model for an 
 
 * Sample
 
-> https://github.com/SAP/xsk/tree/main/samples/hdb-hdbti
+> https://github.com/SAP/xsk/tree/main/samples/hdb_hdbti_simple
 
 * Modules
 
