@@ -37,7 +37,7 @@ Provide XS Classic compatibility development tools and runtime stack for existin
     * [hdbtablefunction](Parser-tablefunction)
     * [hdbprocedure](Parser-hdprocedure)
     * [hdbschema](Parser-hdbschema)
-    * hdbti
+    * [hdbti](Parser-hdbti)
     * [hdbsynonym](Parser-hdbsynonym)
     * [hdbdd](Parser-hdbdd)
     * [hdbsequence](Parser-hdbsequence)
