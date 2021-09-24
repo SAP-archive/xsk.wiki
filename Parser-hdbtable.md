@@ -39,17 +39,6 @@ COLUMN TABLE "MYSCHEMA::MYTABLE" (
 The order of the table's properties, as well as column's and index's properties is not taken into account when table definition is parsed. 
 Exception will be thrown if a property is defined more than once in the *.hdbtable file. Also, additional exception will be thrown in case a mandatory field is missing.
 
-* Issues
-
-> https://github.com/SAP/xsk/issues/27
-
-> https://github.com/SAP/xsk/issues/46
-
-> https://github.com/SAP/xsk/issues/65
-
-> https://github.com/SAP/xsk/issues/171
-
-> https://github.com/SAP/xsk/issues/176
 
 * Sample
 
@@ -59,7 +48,7 @@ Exception will be thrown if a property is defined more than once in the *.hdbtab
 
 > https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbtable
 
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/main/java/com/sap/xsk/hdb/ds/parser/hdbtable
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-hdb/src/main/java/com/sap/xsk/hdb/ds/parser/hdbtable
 
 * Unit Tests
 
