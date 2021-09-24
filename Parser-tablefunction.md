@@ -30,7 +30,7 @@ END;
 
 * Modules
 
-> https://github.com/SAP/xsk/blob/main/modules/engines/engine-core/src/main/java/com/sap/xsk/hdb/ds/processors/hdbtablefunction
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-hdb/src/main/java/com/sap/xsk/hdb/ds/processors/hdbtablefunction
 
 * Tests
-> https://github.com/SAP/xsk/tree/main/modules/engines/engine-core/src/test/java/com/sap/xsk/hdb/ds/test/processors/HDBTableFunctionProcessorTest.java
+> https://github.com/SAP/xsk/tree/main/modules/engines/engine-hdb/src/test/java/com/sap/xsk/hdb/ds/test/processors/HDBTableFunctionProcessorTest.java
