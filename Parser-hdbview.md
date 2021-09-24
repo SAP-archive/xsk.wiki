@@ -37,19 +37,12 @@ AS SELECT "Id" FROM "hdb_view::Item";
 | depends_on_table        | depends_on_table               |              |
 | depends_on_view         | depends_on_view                |              |
 
-* Issues
-
-> https://github.com/SAP/xsk/issues/28
-
-> https://github.com/SAP/xsk/issues/62
-
-> https://github.com/SAP/xsk/issues/47
-
-> https://github.com/SAP/xsk/issues/108
+****depends_on, depends_on_table and depends_on_view are defining the order of import of the artifacts****.
+ For example if there is a project that contains a lots of artifacts as hdbtable and hdbview which depends on each other, in order the Processor to create the artifacts on their dependency the depends* sections in each file must be dinened.
 
 * Sample
 
-> https://github.com/SAP/xsk/tree/main/samples/hdb-view
+> https://github.com/SAP/xsk/tree/main/samples/hdb-view-simple
 
 * Modules
 
