@@ -25,13 +25,8 @@ RETURN  SELECT "Id", "CustomerName" FROM "hdb_view::Item";
 END;
 ```
 
-
-* Issues
-
-> https://github.com/SAP/xsk/issues/78
-
 * Sample
-> https://github.com/SAP/xsk/tree/main/samples/hdb-view
+> https://github.com/SAP/xsk/tree/main/samples/hdb-tablefunction-simple
 
 * Modules
 
