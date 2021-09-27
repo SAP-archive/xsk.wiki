@@ -42,7 +42,7 @@ Exception will be thrown if a property is defined more than once in the *.hdbtab
 
 * Sample
 
-> https://github.com/SAP/xsk/tree/main/samples/hdb-simple
+> https://github.com/SAP/xsk/tree/main/samples/hdb_hdbtable_simple
 
 * Modules
 
