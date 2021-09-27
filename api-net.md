@@ -10,7 +10,7 @@ Represents the network namespace with its fields.
 
 * Module
 
-> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/xsk/net
+> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/net
 
 * Sample usage:
 
