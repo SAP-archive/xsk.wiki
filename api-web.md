@@ -10,7 +10,7 @@ Represents the web api namespace which is related to the [`$.request`](api-reque
 
 * Module
 
-> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/web/web.js
+> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/web
 
 * Coverage
 
