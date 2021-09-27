@@ -10,7 +10,7 @@ This namespace provides means for seamless HANA database access. It is intended 
 
 * Module
 
-> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/xsk/hdb
+> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/hdb
 
 * Sample usage:
 ```javascript
