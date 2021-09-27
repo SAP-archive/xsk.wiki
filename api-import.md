@@ -10,7 +10,7 @@ Imports a server-side JavaScript library artifact. The library is a design-time 
 
 * Module
 
-> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/import/import.js
+> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/import
 
 * Sample usage:
 
