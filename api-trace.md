@@ -10,7 +10,7 @@ Represents the trace namespace with its methods.
 
 * Module
 
-> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/xsk/trace
+> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/trace
 
 * Sample usage:
 
