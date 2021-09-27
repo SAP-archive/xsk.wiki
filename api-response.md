@@ -10,7 +10,7 @@ Represents the HTTP response currently being populated. This API is used for ret
 
 * Module
 
-> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/web/web.js
+> https://github.com/SAP/xsk/blob/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/web
 
 * Sample usage:
 
