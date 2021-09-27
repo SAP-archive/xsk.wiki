@@ -10,7 +10,7 @@ Represents the Session with its fields and methods.
 
 * Module
 
-> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/xsk/session
+> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/session
 
 * Sample usage:
 
