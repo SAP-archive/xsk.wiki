@@ -56,6 +56,9 @@ SELECT IFNULL(MAX(ID), 0) + 1 FROM "com.sap.hana.example::CUSTOMERS"
 * Parser behaviour
 Parser is independent from properties order. However, exception will be thrown if one property is defined more than once in the *.hdbsequencefile. Also, additional exception will be thrown in case a mandatory field is missing. Parser would not care about depends_on, depends_on_view, depends_on_table properties due to the fact HANA XS Advanced handles sequences as expected with **reset_by** being provided and **depends_on_** fields are not.
 
+* Samples
+> * https://github.com/SAP/xsk/tree/main/samples/hdb_hdbsequence_simple
+
 * Modules
 > * https://github.com/SAP/xsk/tree/main/modules/parsers/parser-hdbsequence
 > * https://github.com/SAP/xsk/tree/main/modules/engines/engine-hdb/src/main/java/com/sap/xsk/hdb/ds/parser/hdbsequence
