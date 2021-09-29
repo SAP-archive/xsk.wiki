@@ -11,3 +11,4 @@
 * [$.util](api-util)
 * [$.util.codec](api-util.codec)
 * [$.hdb](api-hdb)
+* [$.jobs](api-jobs)
