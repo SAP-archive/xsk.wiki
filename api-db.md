@@ -1,3 +1,4 @@
+
 ## $.db API
 
 Namespace for HANA database access
@@ -10,56 +11,66 @@ Namespace for HANA database access
 
 * Module
 
-> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/META-INF/dirigible/xsk/db
+> https://github.com/SAP/xsk/tree/main/modules/api/api-xsjs/src/main/resources/xsk/db
 
 * Sample usage:
 
 ```javascript
 var db = $.db;
-var response = require('http/v4/response');
 
-var tableName = "USERS";
+var response = $.response;
 
-try {
-    var connection = db.getConnection();
+  
 
-    // Make sure to create the table only once
-    connection.prepareStatement("CREATE TABLE " + tableName + " (NAME varchar(255), AGE int)").execute();
+var tableName =  "USERS";
 
-    var insertStatement = connection.prepareStatement("INSERT INTO " + tableName +  
-                                                      " (NAME, AGE) VALUES ('Bob', 20), ('Alice', 21);");
-    var rows = insertStatement.executeUpdate();
-    response.println("Query OK, " + rows + " rows affected\n");
-    insertStatement.close();
+  
 
-    var selectStatement = connection.prepareStatement("SELECT * FROM " + tableName);
-    selectStatement.execute();
-       var resultSet = selectStatement.getResultSet();
+try  {
 
-       while (resultSet.next()) {
-        response.println("\nName: " + resultSet.getString(1) +
-                         "\n Age: " + resultSet.getInteger(2).toString() + "\n");
-    }
+	var connection = db.getConnection();
 
-    selectStatement.close();
-    resultSet.close();
-} catch(e) {
-    connection.rollback();
-    response.println("Transaction was rolled back: " + e.message);
-} finally {
-       connection.close();
+	// Make sure to create the table only once
+	connection.prepareStatement("CREATE TABLE "  + tableName +  " (NAME varchar(255), AGE int)").execute();
+
+  
+
+	var insertStatement = connection.prepareStatement("INSERT INTO "  + tableName +
+		" (NAME, AGE) VALUES ('Bob', 20), ('Alice', 21);");
+
+	insertStatement.executeUpdate();
+	insertStatement.close();
+	
+	var selectStatement = connection.prepareStatement("SELECT * FROM "  + tableName);
+	selectStatement.execute();
+
+	var resultSet = selectStatement.getResultSet();
+
+	var names =  [];
+
+	while  (resultSet.next())  {
+		names.push(resultSet.getString(1));
+	}
+
+	response.setBody(names.toString());
+
+	selectStatement.close();
+
+	resultSet.close();
+
+}  catch(e)  {
+
+	connection.rollback();
+
+	response.setBody("Transaction was rolled back: "  + e.message);
+
+}  finally  {
+
+	connection.close();
+
 }
-
-response.flush();
-response.close();
-
 ```
-
-* Issues
-
-> https://github.com/SAP/xsk/issues/15
-
-* Unit Tests ❌
+* Unit Tests ✅
 
 > 
 
@@ -73,14 +84,26 @@ response.close();
 
 | Method      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| getConnection()         | Returns a connection to the database        |   :warning:   |
+| getConnection()         | Returns a connection to the database        |   ✅   |
+
+#### $.db.Connection
+
+| Method| Description                                            | Status |
+|--------------|--------------------------------------------------------|:--------:|
+| close() | Closes the connection.                              |    ✅   |
+| commit()| Commits the changes. |   ✅   |
+| isClosed()| Checks if the connection is closed.                        |    ✅   |
+| prepareCall(statement)| Prepares a stored procedure for execution                     |    ✅   |
+| prepareStatement(statement)| Prepares a statement for execution                        |      ✅   |
+| rollback()| Rolls back the changes.                        |     ✅  |
+| setAutoCommit(enable)| Changes the auto-commit flag of the connection                        |     ✅   |
 
 #### $.db.CallableStatement
 
 | Method      | Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| close()         | Closes the statement        |    :warning:   |
-| execute()         | Executes a specified statement        |    :warning:   |
+| close()         | Closes the statement        |    ✅   |
+| execute()         | Executes a specified statement        |    ✅   |
 | getBigInt(index)         | Returns an Int64 value of a BIGINT parameter        |    :warning:   |
 | getBlob(index)         | Returns the ArrayBuffer value of a BLOB specified parameter        |    :warning:   |
 | getBString(index)         | Returns an ArrayBuffer object of the specified column. getBString is used for BINARY and VARBINARY column types.        |    :warning:   |
@@ -103,137 +126,124 @@ response.close();
 | getTime(index)         | Used to retrieve the value of a TIME parameter        |    :warning:   |
 | getTimestamp(index)         | Used to retrieve the value of a TIMESTAMP parameter.        |    :warning:   |
 | isClosed()         | Checks if the statement is closed.        |    :warning:   |
-| setBigInt(index, value)         | Sets an integer parameter used for BIGINT parameter types       |    :warning:   |
-| setBlob(index, value)         | setBlob is used to specify the values for CHAR, VARCHAR, NCHAR, NVARCHAR, BINARY, VARBINARY parameter types.        |    :warning:   |
-| setBString(index, value)         |Sets a string parameter used for BINARY, VARBINARY parameter types.       |    :warning:   |
-| setClob(index, value)         | setClob is used to specify the values for CLOB parameter types.        |    :warning:   |
-| setDate(index, value, format)         | Sets a Date parameter for DATE parameters, but works with TIME and TIMESTAMP.        |    :warning:   |
-| setDecimal(index, value)         | setDecimal sets a decimal parameter used for DECIMAL parameter types        |    :warning:   |
-| setDouble(index, value)         | setDouble sets a double parameter used for FLOAT and DOUBLE parameter types        |    :warning:   |
-| setFloat(index, value)         | setFloat sets a float parameter used for FLOAT parameter types        |    :warning:   |
-| setInteger(index, value)         | Sets an integer parameter used for TINYINT, SMALLINT, INT parameter types        |    :warning:   |
+| setBigInt(index, value)         | Sets an integer parameter used for BIGINT parameter types       |    ✅   |
+| setBlob(index, value)         | setBlob is used to specify the values for CHAR, VARCHAR, NCHAR, NVARCHAR, BINARY, VARBINARY parameter types.        |    ✅   |
+| setBString(index, value)         |Sets a string parameter used for BINARY, VARBINARY parameter types.       |   ❌   |
+| setClob(index, value)         | setClob is used to specify the values for CLOB parameter types.        |    ✅   |
+| setDate(index, value, format)         | Sets a Date parameter for DATE parameters, but works with TIME and TIMESTAMP.        |    ✅   |
+| setDecimal(index, value)         | setDecimal sets a decimal parameter used for DECIMAL parameter types        |    ✅   |
+| setDouble(index, value)         | setDouble sets a double parameter used for FLOAT and DOUBLE parameter types        |    ✅   |
+| setFloat(index, value)         | setFloat sets a float parameter used for FLOAT parameter types        |    ✅   |
+| setInteger(index, value)         | Sets an integer parameter used for TINYINT, SMALLINT, INT parameter types        |    ✅   |
 | setNClob(index, value)         | setNClob is used to specify the values for NCLOB parameter types.        |    :warning:   |
 | setNString(columnIndex, value)         | Sets a string parameter used for NCHAR, NVARCHAR parameter types, which should be used for strings containing Unicode characters.        |    :warning:   |
-| setNull(index)         | Sets a null parameter used for all parameter types        |    :warning:   |
-| setReal(index, value)         | setReal sets a real parameter used for REAL parameter types        |    :warning:   |
-| setSmallInt(index, value)         | Sets an integer parameter used for SMALLINT parameter types        |    :warning:   |
-| setString(columnIndex, value)         | Sets a string parameter used for CHAR, VARCHAR column types; ASCII only, not suitable for strings containing Unicode characters        |    :warning:   |
-| setText(columnIndex, value)         | setText is used to specify the values for TEXT column types.        |    :warning:   |
-| setTime(index, value, format)         | Sets a Time parameter used for TIME parameter types (hour, min, sec) - milliseconds(mls) cannot be set        |    :warning:   |
-| setTimestamp(index, value, format)         | Sets a Timestamp parameter used for TIMESTAMP parameter types        |    :warning:   |
-| setTinyInt(index, value)         | Sets an integer parameter used for TINYINT parameter types        |    :warning:   |
-
-#### $.db.Connection
-
-| Method| Description                                            | Status |
-|--------------|--------------------------------------------------------|:--------:|
-| close() | Closes the connection.                              |    :warning:   |
-| commit()| Commits the changes. |   :warning:   |
-| isClosed()| Checks if the connection is closed.                        |    :warning:   |
-| prepareCall(statement)| Prepares a stored procedure for execution                     |    :warning:   |
-| prepareStatement(statement)| Prepares a statement for execution                        |      :warning:   |
-| rollback()| Rolls back the changes.                        |     :warning:  |
-| setAutoCommit(enable)| Changes the auto-commit flag of the connection                        |     :warning:   |
+| setNull(index)         | Sets a null parameter used for all parameter types        |    ❌   |
+| setReal(index, value)         | setReal sets a real parameter used for REAL parameter types        |    ✅   |
+| setSmallInt(index, value)         | Sets an integer parameter used for SMALLINT parameter types        |    :✅   |
+| setString(columnIndex, value)         | Sets a string parameter used for CHAR, VARCHAR column types; ASCII only, not suitable for strings containing Unicode characters        |    ✅   |
+| setText(columnIndex, value)         | setText is used to specify the values for TEXT column types.        |    ✅   |
+| setTime(index, value, format)         | Sets a Time parameter used for TIME parameter types (hour, min, sec) - milliseconds(mls) cannot be set        |    ✅   |
+| setTimestamp(index, value, format)         | Sets a Timestamp parameter used for TIMESTAMP parameter types        |    ✅   |
+| setTinyInt(index, value)         | Sets an integer parameter used for TINYINT parameter types        |    ✅   |
 
 #### $.db.ParameterMetaData
 
 
 | Method| Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| getParameterCount() |Returns the number of the parameters in the prepared statement                              |    :warning:   |
-| getParameterMode(index) | Returns the mode of the specified parameter                              |    :warning:   |
+| getParameterCount() |Returns the number of the parameters in the prepared statement                              |    ✅   |
+| getParameterMode(index) | Returns the mode of the specified parameter                              |    ✅   |
 | getParameterName(columnIndex) | Returns the name of the specified parameter                        |    ❌    |
-| getParameterType(columnIndex) | Returns the type ($.db.types) of the specified parameter                           |    :warning:   |
-| getParameterTypeName(columnIndex) | Returns the type name of the specified parameter                              |    :warning:   |
-| getPrecision(columnIndex) | Returns the designated parameter's number of decimal digits                              |    :warning:   |
-| getScale(columnIndex) | Returns the designated parameter's scale                              |    :warning:   |
+| getParameterType(columnIndex) | Returns the type ($.db.types) of the specified parameter                           |    ✅   |
+| getParameterTypeName(columnIndex) | Returns the type name of the specified parameter                              |    ✅  |
+| getPrecision(columnIndex) | Returns the designated parameter's number of decimal digits                              |    ✅   |
+| getScale(columnIndex) | Returns the designated parameter's scale                              |    ✅   |
 | hasDefault(index) | Checks if the specified parameter has a default value                              |    ❌   |
-| isNullable(index) | Checks if the specified parameter is nullable                              |    :warning:   |
-| isSigned(index) | Checks if the specified parameter is signed                              |    :warning:   |
+| isNullable(index) | Checks if the specified parameter is nullable                              |    ✅   |
+| isSigned(index) | Checks if the specified parameter is signed                              |    ✅   |
 
 #### $.db.PreparedStatement
 
 | Method| Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| addBatch() | Adds last parameter values and iterates to the next batch slot                              |    :warning:   |
-| close() | Closes the statement                              |    :warning:   |
-| execute() | Executes a common statement                              |    :warning:   |
-| executeBatch() | Executes a batch insertion. Use setBatchSize and addBatch to prepare for batch execution.                            |    :warning:   |
-| executeQuery() | Executes an SQL statement                              |    :warning:   |
-| executeUpdate() | Executes an update statement                              |    :warning:   |
-| getMetaData() | Returns the metadata of the ResultSet                              |    :warning:   |
-| getMoreResults() | Checks if more result sets are available and prepares the next result set for retrieval                              |    :warning:   |
-| getParameterMetaData() | Returns the metadata of the prepared statement                              |    :warning:   |
-| getResultSet() | Returns a result set representing a table output parameter                              |    :warning:   |
+| addBatch() | Adds last parameter values and iterates to the next batch slot                              |    ✅   |
+| close() | Closes the statement                              |   ✅   |
+| execute() | Executes a common statement                              |    ✅   |
+| executeBatch() | Executes a batch insertion. Use setBatchSize and addBatch to prepare for batch execution.                            |    ✅   |
+| executeQuery() | Executes an SQL statement                              |    ✅   |
+| executeUpdate() | Executes an update statement                              |    ✅  |
+| getMetaData() | Returns the metadata of the ResultSet                              |    ✅  |
+| getMoreResults() | Checks if more result sets are available and prepares the next result set for retrieval                              |    ✅  |
+| getParameterMetaData() | Returns the metadata of the prepared statement                              |    ✅  |
+| getResultSet() | Returns a result set representing a table output parameter                              |    ✅   |
 | getSQLWarning() | Returns the warning of the most recently executed statement.                              |    :warning:   |
-| isClosed() | Checks if the statement is closed.                              |    :warning:   |
+| isClosed() | Checks if the statement is closed.                              |    ✅   |
 | setBatchSize(size) | Reserves space for batch insertion                              |    ❌   |
-| setBigInt(columnIndex, value) | Sets an integer parameter used for BIGINT column types                              |    :warning:   |
-| setBlob(columnIndex, value) | setBlob is used to specify the values for CHAR, VARCHAR, NCHAR, NVARCHAR, BINARY, and VARBINARY column types.                              |    :warning:   |
+| setBigInt(columnIndex, value) | Sets an integer parameter used for BIGINT column types                              |    ✅   |
+| setBlob(columnIndex, value) | setBlob is used to specify the values for CHAR, VARCHAR, NCHAR, NVARCHAR, BINARY, and VARBINARY column types.                              |    ✅   |
 | setBString(columnIndex, value) | Sets an array buffer parameter used for BINARY, VARBINARY column types.                              |    :warning:   |
-| setClob(columnIndex, value) | setClob is used to specify the values for CLOB column types.                              |    :warning:   |
-| setDate(columnIndex, value, format) | Sets a Date parameter for DATE columns, but works with TIME and TIMESTAMP. It is not possible to set the time with setDate; you can only set the date.                              |    :warning:   |
-| setDecimal(index, value) | Closes the connection.                              |    :warning:   |
-| setDouble(columnIndex, value) | setDecimal sets a decimal parameter used for DECIMAL column types.                              |    :warning:   |
-| setFloat(columnIndex, value) | setFloat sets a float parameter used for FLOAT column types.                              |    :warning:   |
-| setInteger(columnIndex, value) | Sets an integer parameter used for TINYINT, SMALLINT, INT column types                              |    :warning:   |
+| setClob(columnIndex, value) | setClob is used to specify the values for CLOB column types.                              |    ✅   |
+| setDate(columnIndex, value, format) | Sets a Date parameter for DATE columns, but works with TIME and TIMESTAMP. It is not possible to set the time with setDate; you can only set the date.                              |    ✅   |
+| setDecimal(index, value) | setDecimal sets a decimal parameter used for DECIMAL column types.                              |    :warning:   |
+| setDouble(columnIndex, value) | setDouble sets a double parameter used for FLOAT and DOUBLE column types.                              |    ✅   |
+| setFloat(columnIndex, value) | setFloat sets a float parameter used for FLOAT column types.                              |    ✅   |
+| setInteger(columnIndex, value) | Sets an integer parameter used for TINYINT, SMALLINT, INT column types                              |    ✅   |
 | setNClob(columnIndex, value) | setNClob is used to specify the values for NCLOB column types.                              |    :warning:   |
 | setNString(columnIndex, value) | Sets a string parameter used for NCHAR, NVARCHAR parameter types, which should be used for strings containing Unicode characters.                              |    :warning:   |
 | setNull(columnIndex) | setNull is used to set a Null parameter used for all column types.                              |    :warning:   |
-| setReal(columnIndex, value) | setReal sets a real parameter used for REAL column types.                              |    :warning:   |
-| setSmallInt(columnIndex, value) | Sets an integer parameter used for SMALLINT column types                              |    :warning:   |
-| setString(columnIndex, value) | Sets a string parameter used for CHAR, VARCHAR column types; ASCII only, not suitable for strings containing Unicode characters                              |    :warning:   |
-| setText(columnIndex, value) | setText is used to specify the values for TEXT column types.                              |    :warning:   |
-| setTime(columnIndex, value, format) | Sets a Time parameter used for TIME column types (hour, min, sec). You cannot set milliseconds (mls).                              |    :warning:   |
-| setTimestamp(columnIndex, value, format) | Sets a Timestamp parameter used for TIMESTAMP column types                              |    :warning:   |
-| setTinyInt(columnIndex, value) | Sets an integer parameter used for TINYINT column types                              |    :warning:   |
+| setReal(columnIndex, value) | setReal sets a real parameter used for REAL column types.                              |    ✅   |
+| setSmallInt(columnIndex, value) | Sets an integer parameter used for SMALLINT column types                              |    ✅   |
+| setString(columnIndex, value) | Sets a string parameter used for CHAR, VARCHAR column types; ASCII only, not suitable for strings containing Unicode characters                              |    ✅   |
+| setText(columnIndex, value) | setText is used to specify the values for TEXT column types.                              |    ✅   |
+| setTime(columnIndex, value, format) | Sets a Time parameter used for TIME column types (hour, min, sec). You cannot set milliseconds (mls).                              |    ✅  |
+| setTimestamp(columnIndex, value, format) | Sets a Timestamp parameter used for TIMESTAMP column types                              |    ✅   |
+| setTinyInt(columnIndex, value) | Sets an integer parameter used for TINYINT column types                              |    ✅   |
 
 #### $.db.ResultSet
 
 | Method| Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| close() | Closes the ResultSet                              |    :warning:   |
-| getBigInt(columnIndex) | Returns a ctypes.Int64 value of the specified column. getBigInt is used for BIGINT column types.                              |    :warning:   |
-| getBlob(columnIndex) | Returns an ArrayBuffer value of the specified column. getBlob is used for BLOB column types.                              |    :warning:   |
+| close() | Closes the ResultSet                              |    ✅   |
+| getBigInt(columnIndex) | Returns a ctypes.Int64 value of the specified column. getBigInt is used for BIGINT column types.                              |    ✅   |
+| getBlob(columnIndex) | Returns an ArrayBuffer value of the specified column. getBlob is used for BLOB column types.                              |    ✅   |
 | getBString(columnIndex) | Returns an ArrayBuffer object of the specified column. getBString is used for BINARY and VARBINARY column types.                              |    ❌  |
-| getClob(columnIndex) | Returns a string value of the specified column. getClob is used for CLOB column types.                              |    :warning:   |
-| getDate(columnIndex) | Used to retrieve the value of a DATE column in a ResultSet.                              |    :warning:   |
-| getDecimal(columnIndex) | Returns a number value of the specified column. getDecimal is used for DECIMAL column types.                              |    :warning:   |
-| getDouble(columnIndex) | Returns a number value of the specified column. getDouble is used for DOUBLE column types.                              |    :warning:   |
-| getFloat(columnIndex) | Returns a number value of the specified column. getFloat is used for FLOAT column types.                              |    :warning:   |
-| getInteger(columnIndex) | Returns an integer value of the specified column, for TINYINT, SMALLINT, INT, and BIGINT column types.                              |    :warning:   |
-| getMetaData() | Returns the metadata of the result set                              |    :warning:   |
+| getClob(columnIndex) | Returns a string value of the specified column. getClob is used for CLOB column types.                              |    ✅   |
+| getDate(columnIndex) | Used to retrieve the value of a DATE column in a ResultSet.                              |    ✅  |
+| getDecimal(columnIndex) | Returns a number value of the specified column. getDecimal is used for DECIMAL column types.                              |    ✅   |
+| getDouble(columnIndex) | Returns a number value of the specified column. getDouble is used for DOUBLE column types.                              |   ✅   |
+| getFloat(columnIndex) | Returns a number value of the specified column. getFloat is used for FLOAT column types.                              |    ✅   |
+| getInteger(columnIndex) | Returns an integer value of the specified column, for TINYINT, SMALLINT, INT, and BIGINT column types.                              |    ✅   |
+| getMetaData() | Returns the metadata of the result set                              |    ✅   |
 | getNClob(columnIndex) | Returns a string value of the specified column. getNClob is used for NCLOB and TEXT column types.                              |    :warning:   |
 | getNString(columnIndex) | Returns a string value of the specified column. getNString is used for NCHAR, NVARCHAR, SHORTTEXT column types.                              |    :warning:   |
-| getReal(columnIndex) | Returns a number value of the specified column. getReal is used for REAL column types.                              |    :warning:   |
+| getReal(columnIndex) | Returns a number value of the specified column. getReal is used for REAL column types.                              |    ✅   |
 | getSeconddate(columnIndex) | Used to retrieve the value of a SECONDDATE column in a ResultSet.                              |    ❌  |
-| getString(columnIndex) | Returns a string value of the specified column. getString is used for CHAR and VARCHAR column types. ASCII only, not suitable for strings containing Unicode characters.                              |    :warning:   |
-| getText(columnIndex) | Returns a string value of the specified column. getText is used for TEXT column types.                              |    :warning:   |
-| getTime(columnIndex) | Used to retrieve the value of a TIME column in a ResultSet.                              |    :warning:   |
-| getTimestamp(columnIndex) | Used to retrieve the value of a TIMESTAMP column in a ResultSet.                              |    :warning:   |
-| isClosed() |Checks if the ResultSet is closed.                              |    :warning:   |
-| next() | Fetches the next row                              |    :warning:   |
+| getString(columnIndex) | Returns a string value of the specified column. getString is used for CHAR and VARCHAR column types. ASCII only, not suitable for strings containing Unicode characters.                              |    ✅   |
+| getText(columnIndex) | Returns a string value of the specified column. getText is used for TEXT column types.                              |  ✅   |
+| getTime(columnIndex) | Used to retrieve the value of a TIME column in a ResultSet.                              |    ✅   |
+| getTimestamp(columnIndex) | Used to retrieve the value of a TIMESTAMP column in a ResultSet.                              |    ✅   |
+| isClosed() |Checks if the ResultSet is closed.                              |    ✅   |
+| next() | Fetches the next row                              |    ✅   |
 
 #### $.db.ResultSetMetaData
 
 | Method| Description                                            | Status |
 |--------------|--------------------------------------------------------|:--------:|
-| getCatalogName(columnIndex) | Returns the catalog name for the specified column                              |    :warning:   |
-| getColumnCount() |Returns the number of the columns in the result set                              |    :warning:   |
-| getColumnDisplaySize(columnIndex) | Returns the column display size of the specified column                              |    :warning:   |
-| getColumnLabel(columnIndex) | Returns the alias or name of the specified column                              |    :warning:   |
-| getColumnName(columnIndex) | Returns the name of the specified column                              |    :warning:   |
-| getColumnType(columnIndex) | Returns the type of the specified column                              |    :warning:   |
-| getColumnTypeName(columnIndex) | Returns the name of the specified column type                              |    :warning:   |
-| getPrecisioncolumnIndex() | Returns the precision of the specified column                              |    :warning:   |
-| getScale(columnIndex) | Returns the scale of the specified column                              |    :warning:   |
-| getTableName(columnIndex) | Returns the table name for the specified column                              |    :warning:   |
+| getCatalogName(columnIndex) | Returns the catalog name for the specified column                              |    ✅   |
+| getColumnCount() |Returns the number of the columns in the result set                              |    ✅   |
+| getColumnDisplaySize(columnIndex) | Returns the column display size of the specified column                              |    ✅   |
+| getColumnLabel(columnIndex) | Returns the alias or name of the specified column                              |    ✅   |
+| getColumnName(columnIndex) | Returns the name of the specified column                              |    ✅  |
+| getColumnType(columnIndex) | Returns the type of the specified column                              |    ✅   |
+| getColumnTypeName(columnIndex) | Returns the name of the specified column type                              |    ✅   |
+| getPrecision(columnIndex) | Returns the precision of the specified column                              |    ✅   |
+| getScale(columnIndex) | Returns the scale of the specified column                              |    ✅  |
+| getTableName(columnIndex) | Returns the table name for the specified column                              |    ✅  |
 
 ### Wiki icons legend
 
 ✅ - Feature implemented and working as supposed. <br />
 :warning: - Feature partially implemented and needs to be finished. <br />
 ❌ - Feature not implemented yet.
-
 
 
