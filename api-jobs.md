@@ -53,7 +53,7 @@ function writeInDB() {
 
 And now, to use the API, create a `.xsjs` file:
 ```javascript
-var job = new $.jobs.Job("xsjob_demo/definition.xsjob");
+var job = new $.jobs.Job({ uri: "xsjob_demo/definition.xsjob" });
 
 // execute the job for 60 seconds, starting from now
 job.configure({ status: true, start_time: new Date(), end_time: new Date(Date.now() + 60000) });
