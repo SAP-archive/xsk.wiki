@@ -44,7 +44,7 @@ function writeInDB() {
         insertStatement.close();
     } catch(e) {
         connection.rollback();
-        console.log.println("Transaction was rolled back: " + e.message);
+        console.log("Transaction was rolled back: " + e.message);
     } finally {
        connection.close();
     }
