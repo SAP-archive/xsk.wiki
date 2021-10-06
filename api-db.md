@@ -139,7 +139,7 @@ try  {
 | setNString(columnIndex, value)         | Sets a string parameter used for NCHAR, NVARCHAR parameter types, which should be used for strings containing Unicode characters.        |    :warning:   |
 | setNull(index)         | Sets a null parameter used for all parameter types        |    ❌   |
 | setReal(index, value)         | setReal sets a real parameter used for REAL parameter types        |    ✅   |
-| setSmallInt(index, value)         | Sets an integer parameter used for SMALLINT parameter types        |    :✅   |
+| setSmallInt(index, value)         | Sets an integer parameter used for SMALLINT parameter types        |    ✅   |
 | setString(columnIndex, value)         | Sets a string parameter used for CHAR, VARCHAR column types; ASCII only, not suitable for strings containing Unicode characters        |    ✅   |
 | setText(columnIndex, value)         | setText is used to specify the values for TEXT column types.        |    ✅   |
 | setTime(index, value, format)         | Sets a Time parameter used for TIME parameter types (hour, min, sec) - milliseconds(mls) cannot be set        |    ✅   |
