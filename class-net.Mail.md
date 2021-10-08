@@ -15,19 +15,13 @@ Class for constructing and sending multipart emails.
 * Sample usage:
 
 ```javascript
-//create empty $.net.Mail
-var mail = new $.net.Mail();
-```
-
-```javascript
 let net = $.net;
-let response = require('http/v4/response');
 
-//create email from JS Object and send
+// Create email from JS Object.
 let mail = new $.net.Mail({
     sender: {address: "sender@sap.com"},
-    to: [{ name: "John Doe", address: "john.doe@sap.com", nameEncoding: "US-ASCII"}, {name: "Jane Doe", address: "jane.doe@sap.com"}],
-    cc: ["cc1@sap.com", {address: "cc2@sap.com"}],
+    to: [{ name: "John Doe", address: "john.doe@sap.com"}, {name: "Jane Doe", address: "jane.doe@sap.com"}],
+    cc: [{address: "cc1@sap.com"}, {address: "cc2@sap.com"}],
     bcc: [{ name: "Jonnie Doe", address: "jonnie.doe@sap.com"}],
     subject: "subject",
     subjectEncoding: "UTF-8",
@@ -39,37 +33,18 @@ let mail = new $.net.Mail({
     })]
 });
 
-//return value is mocked as send is now a void method
-let returnValue = mail.send();
-let response_msg = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
+// Set mail server configurations.
+let mailConfig = {
+    "mail.user": "<your-user>",
+    "mail.password": "<your-password>",
+    "mail.transport.protocol": "smtps",
+    "mail.smtps.host": "<your-mail-provider-host>",
+    "mail.smtps.port": "465",
+    "mail.smtps.auth": "true"
+};
 
-response.println(response_msg);
-```
-
-```javascript
-let net = $.net;
-var response = require('http/v4/response');
-
-var mail = new net.Mail();
-mail.subject = "About what the email is."
-mail.subjectEncoding = "UTF-8";
-mail.sender = {address: "from@sap.com"};
-mail.to.push({name: "John Doe", address: "john.doe@sap.com", nameEncoding: "US-ASCII"});
-mail.cc = [{name: "Cc1", address: "cc1@recepient.com"}, {address: "cc2@recepient.com"}];
-mail.parts.push(new net.Mail.Part({type: net.Mail.Part.TYPE_TEXT, text: 'Text'}));
-
-var returnValue;
-var response = "";
-
-try {
-    //the return value is mocked as send is now a void method
-    returnValue = mail.send();
-} catch(error) {
-    response = "Error occurred:" + error.message;
-}
-response_msg = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
-
-response.println(response_msg);
+let returnValue = mail.send(mailConfig);
+$.response.setBody(JSON.stringify(returnValue));
 ```
 
 * new Mail(MailObject)
