@@ -57,7 +57,7 @@ Represents the web api namespace which is related to the [`$.request`](api-reque
 
 | Methods    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
-| setBody(body)  | Sets the body of the entity.                                    |    ❌   |
+| setBody(body)  | Sets the body of the entity.                                    |    ✅   |
 
 > `WebEntityResponse`
 
@@ -70,7 +70,7 @@ Represents the web api namespace which is related to the [`$.request`](api-reque
 
 | Methods    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
-| setBody(body)  | Sets the body of the entity.                                    |    ❌   |
+| setBody(body)  | Sets the body of the entity.                                    |    ✅   |
 
 > [`WebRequest`](api-request)
 
