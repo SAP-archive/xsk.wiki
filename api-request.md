@@ -111,7 +111,7 @@ switch($.request.method) {
 
 | Methods    | Description                                                     | Status |
 |------------|-----------------------------------------------------------------|:--------:|
-| setBody()  | Sets the body of the entity.                                    |    ✅   |
+| setBody()  | Sets the body of the entity.                                    |    ❌   |
 
 * Issues
 
