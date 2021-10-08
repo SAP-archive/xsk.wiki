@@ -16,13 +16,12 @@ Represents the network namespace with its fields.
 
 ```javascript
 let net = $.net;
-var response = require('http/v4/response');
 
 // Create a mail Object
 let mail = new net.Mail({
    sender: {address: "sender@sap.com"},
-   to: [{ name: "John Doe", address: "john.doe@sap.com", nameEncoding: "US-ASCII"}, {name: "Jane Doe", address: "jane.doe@sap.com"}],
-   cc: ["cc1@sap.com", {address: "cc2@sap.com"}],
+   to: [{ name: "John Doe", address: "john.doe@sap.com"}, {name: "Jane Doe", address: "jane.doe@sap.com"}],
+   cc: [{address: "cc1@sap.com"}, {address: "cc2@sap.com"}],
    bcc: [{ name: "Jonnie Doe", address: "jonnie.doe@sap.com"}],
    subject: "subject",
    subjectEncoding: "UTF-8",
@@ -34,16 +33,24 @@ let mail = new net.Mail({
    })]
 });
 
-let smtp = new net.SMTPConnection();
+// Set mail server configuration.
+let mailConfig = {
+    "mail.user": "<your-user>",
+    "mail.password": "<your-password>",
+    "mail.transport.protocol": "smtps",
+    "mail.smtps.host": "<your-mail-provider-host>",
+    "mail.smtps.port": "465",
+    "mail.smtps.auth": "true"
+};
+
+let smtp = new net.SMTPConnection(mailConfig);
 // Send the mail Object with SMPT
 smtp.send(mail);
 
-// Send the mail Object from the built-in send method. The send method is void in xsk. The response is mocked.
-let returnValue = mail.send();
-let response_msg = "MessageId = " + returnValue.messageId + ", final reply = " + returnValue.finalReply;
+// Send the mail Object from the built-in mail send method.
+let returnValue = mail.send(mailConfig);
 
-// The result is mocked to prevent errors
-response.println(response_msg);
+$.response.setBody(JSON.stringify(returnValue));
 ```
 
 * Coverage
