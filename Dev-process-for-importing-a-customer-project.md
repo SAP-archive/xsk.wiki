@@ -1,6 +1,6 @@
 1. Pull the latest changes from XSK project.
-1. To run the application against Hana instance you should replace the parameters **HANA_URL**, **HANA_USERNAME** and **HANA_PASSWORD** in Env-variable.env file with the ones that is correct for your trial Hana instance account.
-1. Make sure your trial Database is in RUNNING mode. You need to start it manually every day. Navigate as following trial>dev>SAP HANA CLoud>Manage SAP HANA Cloud
+1. To run the application against Hana instance you should replace the parameters **HANA_URL**, **HANA_USERNAME** and **HANA_PASSWORD** in 'env-variable.env' file with the ones that is correct for your trial Hana instance account.
+1. Make sure your trial Database is in RUNNING mode. You need to start it manually every day. Navigate as following trial>dev>SAP HANA Cloud>Manage SAP HANA Cloud
 1. Build the project with the command 
 `mvn -T 1C clean install -Dmaven.test.skip=true -DskipTests -Dmaven.javadoc.skip=true`
 1. Start Docker app.
@@ -13,7 +13,7 @@ OR
 1. XSK should be reachable on `http://localhost:8080/services/v4/web/ide/index.html` with username/password as dirigible/dirigible
 1. Go to Import tab where you can import compressed zip file of the customer project.(You can find them uploaded in XSK MS Teams channel under `General->Files->XSC Projects`)
 1. Drag and drop the file in the import area and press Upload All button.
-1. The process could take several minutes dependding on the size of the project. (There is a limitation of the project's size that can be uploaded though)
+1. The process could take several minutes depending on the size of the project. (There is a limitation of the project's size that can be uploaded though)
 1. Refresh the browser and the project directory structure should be visible in the Workspace tab.
 1. Once the project is imported press Publish all button to start processing of artifacts.
 1. During the process of processing you can check the Problems view (Problems Facade) for any errors that might pop up.
