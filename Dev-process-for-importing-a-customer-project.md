@@ -1,5 +1,5 @@
 1. Pull the latest changes from XSK project.
-1. To run the application against Hana instance you should replace the parameters **HANA_URL**, **HANA_USERNAME** and **HANA_PASSWORD** in 'env-variable.env' file with the ones that is correct for your trial Hana instance account.
+1. To run the application against Hana instance you should replace the parameters **HANA_URL**, **HANA_USERNAME** and **HANA_PASSWORD** in '/releng/server/env-variable.env' file with the ones that is correct for your trial Hana instance account.
 1. Make sure your trial Database is in RUNNING mode. You need to start it manually every day. Navigate as following trial>dev>SAP HANA Cloud>Manage SAP HANA Cloud
 1. Build the project with the command 
 `mvn -T 1C clean install -Dmaven.test.skip=true -DskipTests -Dmaven.javadoc.skip=true`
