@@ -11,3 +11,5 @@
 ## Infrastructure
 * [Release Process](Release-Process)
 * [Release Notes](Release-Notes)
+## Troubleshooting guide
+* [Guide](Troubleshooting-Guide)
