@@ -1,0 +1,7 @@
+## Troubleshooting Guide
+
+Migration
+---
+1. Failed on step 1
+If migration failed on step 1 and you are sure that you provide correct information and still have problem. Please check your account for 2F authentication.
+We have issue for this https://github.com/SAP/xsk/issues/625 and you can check for new changes.
