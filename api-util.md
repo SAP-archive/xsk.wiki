@@ -28,13 +28,17 @@ result += `\n convertedBuff is: ${arrayBuffer} `;
 $.response.setBody(result);
 
 ```
-* Methods
+* Coverage
+
+| Classes      | Description                                            | Status |
+|--------------|--------------------------------------------------------|:--------:|
+| [SAXParser](class-util.SAXParser) | Class for parsing XML. It is based on expat. |    ❌   |
+| [Zip](class-util.Zip) | Class for manipulation of zip archives. |    :warning:   |
 
 | Members      | Description                                            |Type |
 |--------------|--------------------------------------------------------|:--------:|
 | createUuid() | Returns a unique UUID. | String  |
 | stringify(data) | Recieves UintArray and return converted value. | String  |
-
 
 * Issues
 
