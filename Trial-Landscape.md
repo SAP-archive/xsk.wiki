@@ -22,7 +22,7 @@ To create new landscape (dedicated instance) go through the following steps:
      ```
 
 1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps) step:
-    > _**Note:**_ Update the **redirect-uris** section with the following pattern:
+    > _**Note:**_ Update the **redirect-uris** section with the following pattern to match the **xsk.io** domain:
     ```json
     "redirect-uris":[
         "https://<landscape-domain>.apps.xsk.io"
