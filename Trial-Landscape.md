@@ -20,6 +20,29 @@ To create new landscape (dedicated instance) go through the following steps:
      --from-literal=DIRIGIBLE_DATABASE_PROVIDER=custom \
      ...
      ```
+1. Deploy XSK in the target namespace/landscape as described in the [`Deploy XSK`](https://www.xsk.io/setup/kyma/#steps) step.
+    > _**Note:**_ Use the **Deployment (Only)** option and replace all occurrences of the _default_ **namespace** with the `<namespace-name> as shown:
+    ```yaml
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: xsk
+      namespace: <namespace-name>
+    ...
+    apiVersion: v1
+    kind: Service
+    metadata:
+      labels:
+        app: xsk
+      name: xsk
+      namespace: <namespace-name>
+    ...
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: xsk-claim
+      namespace: default
+    ```
 
 1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps) step:
     > _**Note:**_ Update the **redirect-uris** section with the following pattern to match the **xsk.io** domain:
