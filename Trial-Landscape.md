@@ -28,3 +28,13 @@ To create new landscape (dedicated instance) go through the following steps:
         "https://<landscape-domain>.apps.xsk.io"
     ]
     ```
+1. Create **xsuaa-credentials** secret with the following command:
+
+    ```
+    kubectl -n <namespace-name> create secret generic xsuaa-credentials \
+    --from-literal=url='<xsuaa-url>' \
+    --from-literal=clientid='<xsuaa-clientid>' \
+    --from-literal=clientsecret='<xsuaa-clientsecret>' \
+    --from-literal=verificationkey='<xsuaa-verificationkey>' \
+    --from-literal=xsappname='<xsuaa-xsappname>'
+    ```
