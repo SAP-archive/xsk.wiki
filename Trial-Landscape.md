@@ -11,6 +11,7 @@ To create new landscape (dedicated instance) go through the following steps:
 1. Create separate Kubernetes **namespace** for the new _landscape_:
     ```
     kubectl create namespace <namespace-name>
+    kubectl label namespace <namespace-name> istio-injection=enabled
     ```
 1. Create **hana-cloud-database** secret as described in the [`Create HANA Cloud secret`](https://www.xsk.io/setup/kyma/#steps) step.
     > _**Note:**_ Add `-n <namespace-name>` to the original command, so that the secret would be created in the dedicated namespace:
@@ -74,3 +75,78 @@ To create new landscape (dedicated instance) go through the following steps:
    ```
    kubectl -n <namespace-name> set env --from=secret/xsuaa-credentials deployment/xsk
    ```
+
+1. Create `Gateway`, `VirtualService` and `DNSEntry` with the following descriptor:
+
+   ```yaml
+   apiVersion: networking.istio.io/v1beta1
+   kind: VirtualService
+   metadata:
+     name: xsk
+     namespace: <namespace-name>
+   spec:
+     gateways:
+     - xsk-gateway
+     hosts:
+     - <landscape-domain>.apps.xsk.io
+     http:
+     - match:
+       - uri:
+           regex: /.*
+       route:
+       - destination:
+           host: xsk.<namespace-name>.svc.cluster.local
+           port:
+             number: 8080
+   ---
+   apiVersion: networking.istio.io/v1beta1
+   kind: Gateway
+   metadata:
+     name: xsk-gateway
+     namespace: <namespace-name>
+   spec:
+     selector:
+       istio: ingressgateway
+     servers:
+     - hosts:
+       - <landscape-domain>.apps.xsk.io
+       port:
+         name: http
+         number: 80
+         protocol: HTTP
+       tls:
+         httpsRedirect: true
+     - hosts:
+       - <landscape-domain>.apps.xsk.io
+       port:
+         name: https
+         number: 443
+         protocol: HTTPS
+       tls:
+         credentialName: wildcard-tls
+         mode: SIMPLE
+   ---
+   apiVersion: dns.gardener.cloud/v1alpha1
+   kind: DNSEntry
+   metadata:
+     annotations:
+       dns.gardener.cloud/class: garden
+     name: dns-xsk
+     namespace: default
+   spec:
+     dnsName: "<landscape-name>.apps.xsk.io"
+     ttl: 600
+     targets:
+     - <dns-entry-target>
+   ```
+
+    > _**Note:**_ Replace **all** occurrences of the following placeholders:
+    - `<namespace-name>` with the name of the created namespace
+    - `<landscape-doman>` with the landscape domain name
+    - `<dns-entry-target>` with the DNS Entry Target, the value could be obtain by executing the following command:
+
+        ```
+        kubectl get service -n istio-system istio-ingressgateway -o jsonpath="{.status.loadBalancer.ingress[0].hostname}"
+        ```
+1. Assign the necessary roles as described in the [`Assign the Developer and Operator roles `](https://www.xsk.io/setup/kyma/#steps) step.
+1. Login by going to [`https://<landscape-domain>.apps.xsk.io`](https://<landscape-domain>.apps.xsk.io)
