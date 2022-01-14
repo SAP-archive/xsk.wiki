@@ -12,7 +12,7 @@ To create new landscape (dedicated instance) go through the following steps:
     ```
     kubectl create namespace <namespace-name>
     ```
-1. Create **hana-cloud-database** secret as described in the `[Create HANA Cloud secret](https://www.xsk.io/setup/kyma/#steps)` step.
+1. Create **hana-cloud-database** secret as described in the [`Create HANA Cloud secret`](https://www.xsk.io/setup/kyma/#steps) step.
     ```
      kubectl -n <namespace-name> create secret generic hana-cloud-database \
      --from-literal=DIRIGIBLE_DATABASE_PROVIDER=custom \
