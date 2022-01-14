@@ -1,5 +1,3 @@
-## Trial Landscape
-
 Overview
 ---
 
