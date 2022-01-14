@@ -21,7 +21,7 @@ To create new landscape (dedicated instance) go through the following steps:
      ...
      ```
 1. Deploy XSK in the target namespace/landscape as described in the [`Deploy XSK`](https://www.xsk.io/setup/kyma/#steps) step.
-    > _**Note:**_ Use the **Deployment (Only)** option and replace all occurrences of the _default_ **namespace** with the `<namespace-name> as shown:
+    > _**Note:**_ Use the **Deployment (Only)** option and replace all occurrences of the _default_ **namespace** with the `<namespace-name>` as shown:
     ```yaml
     apiVersion: apps/v1
     kind: Deployment
@@ -42,6 +42,14 @@ To create new landscape (dedicated instance) go through the following steps:
     metadata:
       name: xsk-claim
       namespace: <namespace-name>
+    ```
+
+    > _**Note:**_ Replace the **DIRIGIBLE_HOST** environment variable as follows:
+    ```yaml
+    ...
+    - name: DIRIGIBLE_HOST
+      value: https://<landscape-domain>.apps.xsk.io
+    ...
     ```
 
 1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps) step:
