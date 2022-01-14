@@ -41,7 +41,7 @@ To create new landscape (dedicated instance) go through the following steps:
     kind: PersistentVolumeClaim
     metadata:
       name: xsk-claim
-      namespace: default
+      namespace: <namespace-name>
     ```
 
 1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps) step:
