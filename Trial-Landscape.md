@@ -69,3 +69,8 @@ To create new landscape (dedicated instance) go through the following steps:
     --from-literal=verificationkey='<xsuaa-verificationkey>' \
     --from-literal=xsappname='<xsuaa-xsappname>'
     ```
+1. Bind the **xsuaa-credentials** to the XSK deployment by executing the following command:
+
+   ```
+   kubectl -n <namespace-name> set env --from=secret/xsuaa-credentials deployment/xsk
+   ```
