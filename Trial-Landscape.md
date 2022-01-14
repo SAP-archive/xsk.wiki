@@ -61,7 +61,7 @@ To create new landscape (dedicated instance) go through the following steps:
     ]
     ```
 1. Create **xsuaa-credentials** secret with the following command:
-
+    > _**Note:**_ Create **Service Key** to obtain the XSUAA credentials:
     ```
     kubectl -n <namespace-name> create secret generic xsuaa-credentials \
     --from-literal=url='<xsuaa-url>' \
