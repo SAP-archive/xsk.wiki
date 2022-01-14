@@ -9,6 +9,7 @@
 ## Tips & Tricks
 * [Cheat Sheet](cheat-sheet)
 ## Infrastructure
+* [Trial Landscape](Trial-Landscape)
 * [Release Process](Release-Process)
 * [Release Notes](Release-Notes)
 ## Troubleshooting guide
