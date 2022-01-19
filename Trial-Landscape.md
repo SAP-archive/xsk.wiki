@@ -163,4 +163,4 @@ kubectl -n <namespace-name> scale --replicas=0 deployment/xsk
 
 ## Note:
 
-- [Kubectl set env from secret leads to uppercase of the secret keys](https://github.com/kubernetes/kubernetes/issues/107562)
+- [Kubectl set env from secret leads to uppercase of the secret keys #107562](https://github.com/kubernetes/kubernetes/issues/107562)
