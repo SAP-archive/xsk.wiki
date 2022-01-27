@@ -13,7 +13,7 @@ To create new landscape (dedicated instance) go through the following steps:
     kubectl create namespace <namespace-name>
     kubectl label namespace <namespace-name> istio-injection=enabled
     ```
-1. Create **hana-cloud-database** secret as described in the [`Create HANA Cloud secret`](https://www.xsk.io/setup/kyma/#steps) step.
+1. Create **hana-cloud-database** secret as described in the [`Create an SAP HANA Cloud secret`](https://www.xsk.io/setup/kyma/#steps) step.
     > _**Note:**_ Add `-n <namespace-name>` to the original command, so that the secret would be created in the dedicated namespace:
 
     ```
