@@ -74,8 +74,23 @@ To create new landscape (dedicated instance) go through the following steps:
     ```
 1. Bind the **xsuaa-credentials** to the XSK deployment by executing the following command:
 
+   > _**Note:**_ Due to an [issue](https://github.com/kubernetes/kubernetes/issues/107562) related to the case sensitivity of the secret keys, first the deployment should be scaled to zero, then the secret should be set and finally the deployment should be edited and scaled up again.
+
+   ```
+   kubectl -n <namespace-name> scale --replicas=0 deployment/xsk
+   ```
+
    ```
    kubectl -n <namespace-name> set env --from=secret/xsuaa-credentials deployment/xsk
+   ```
+
+   > _**Note:**_ Set **XSUAA** related secrets to lowercase -> **URL**, **CLIENTID**, **CLIENTSECRET**, **VERIFICATIONKEY**, **XSAPPNAME**
+   ```
+   kubectl -n <namespace-name> edit deployment xsk
+   ```
+
+   ```
+   kubectl -n <namespace-name> scale --replicas=1 deployment/xsk
    ```
 
 1. Create `Gateway`, `VirtualService` and `DNSEntry` with the following descriptor:
