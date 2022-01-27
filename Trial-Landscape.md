@@ -89,6 +89,23 @@ To create new landscape (dedicated instance) go through the following steps:
    kubectl -n <namespace-name> edit deployment xsk
    ```
 
+   ```yaml
+        - name: CLIENTSECRET
+          valueFrom:
+            secretKeyRef:
+              key: clientsecret
+              name: xsuaa-credentials
+   ```
+   ->
+
+   ```yaml
+        - name: clientsecret
+          valueFrom:
+            secretKeyRef:
+              key: clientsecret
+              name: xsuaa-credentials
+   ```
+
    ```
    kubectl -n <namespace-name> scale --replicas=1 deployment/xsk
    ```
