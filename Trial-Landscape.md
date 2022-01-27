@@ -168,7 +168,7 @@ To create new landscape (dedicated instance) go through the following steps:
      name: dns-xsk
      namespace: default
    spec:
-     dnsName: "<landscape-name>.apps.xsk.io"
+     dnsName: "<landscape-domain>.apps.xsk.io"
      ttl: 600
      targets:
      - <dns-entry-target>
@@ -176,7 +176,7 @@ To create new landscape (dedicated instance) go through the following steps:
 
     > _**Note:**_ Replace **all** occurrences of the following placeholders:
     - `<namespace-name>` with the name of the created namespace
-    - `<landscape-name>` with the landscape domain name
+    - `<landscape-domain>` with the landscape domain name
     - `<dns-entry-target>` with the DNS Entry Target, the value could be obtain by executing the following command:
 
         ```
