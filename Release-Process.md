@@ -43,7 +43,7 @@ Release
     mvn versions:set -DnewVersion=1.0.0
     git add .
     git commit -m "version set to 1.0.0 for release"
-    git push
+    git push --set-upstream origin update-release-version
     ```
 
 1. Create Pull Request
