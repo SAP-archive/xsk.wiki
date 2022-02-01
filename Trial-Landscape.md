@@ -6,7 +6,7 @@ The **shared** XSK Trial instance is available at: https://trial.apps.xsk.io
 
 To create new landscape (dedicated instance) go through the following steps:
 
-1. Create new **SAP HANA Database User**, as described [here](https://www.xsk.io/setup/sap-hana-database-user/).
+1. Create new **SAP HANA Database User**, as described [here](https://www.xsk.io/setup/prerequisites/database-user/).
 1. Obtain access to the XSK Trial Kubernetes cluster _(kubeconfig)_.
 1. Create separate Kubernetes **namespace** for the new _landscape_:
     ```
