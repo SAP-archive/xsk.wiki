@@ -84,7 +84,7 @@ Release
 
     ```
     git checkout main
-    git branch -D update-release-version
+    git branch -D update-development-version
     ```
 
 How-to
