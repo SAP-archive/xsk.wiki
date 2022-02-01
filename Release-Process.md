@@ -54,6 +54,7 @@ Release
 
     ```
     git checkout main
+    git pull
     git branch -D update-release-version
     ```
 
