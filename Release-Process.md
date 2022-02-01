@@ -80,10 +80,12 @@ Release
     mvn versions:set -DnewVersion=2.0.0-SNAPSHOT
     git add .
     git commit -m "version set to 2.0.0-SNAPSHOT for Development"
-    git push --update-development-version
+    git push --set-upstream origin update-development-version
     ```
 
 1. Create Pull Request
+
+    To open new Pull Request, go to: https://github.com/SAP/xsk/pull/new/update-development-version
 
     ```
     git checkout main
