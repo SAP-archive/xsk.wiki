@@ -48,7 +48,9 @@ Release
 
 1. Create Pull Request
 
-    > _**Note:** Wait for the Pull Request to be merged, before triggering the Release action._
+    To open new Pull Request, go to: https://github.com/SAP/xsk/pull/new/update-release-version
+
+    > _**Note:** Wait for the Pull Request to be merged, before triggering the **Release** action._
 
     ```
     git checkout main
