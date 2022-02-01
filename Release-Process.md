@@ -80,7 +80,7 @@ Release
     mvn versions:set -DnewVersion=2.0.0-SNAPSHOT
     git add .
     git commit -m "version set to 2.0.0-SNAPSHOT for Development"
-    git push
+    git push --update-development-version
     ```
 
 1. Create Pull Request
