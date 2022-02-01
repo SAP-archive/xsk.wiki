@@ -29,6 +29,14 @@ Triggering the `Pre-release` action is useful for test & development purposes.
 
 Release
 ---
+
+1. Create branch for Pull Request:
+
+    ```
+    git pull
+    git checkout -b update-release-version
+    ```
+
 1. Change Version for Release:
 
     ```
@@ -36,6 +44,15 @@ Release
     git add .
     git commit -m "version set to 1.0.0 for release"
     git push
+    ```
+
+1. Create Pull Request
+
+    > _**Note:** Wait for the Pull Request to be merged, before triggering the Release action._
+
+    ```
+    git checkout main
+    git branch -D update-release-version
     ```
 
 1. Trigger GitHub Release Action:
@@ -47,6 +64,13 @@ Release
 
     > _**Note:** Check https://status.maven.org/ before triggering the release! There could be a **maintenance** going on during the build, if that's the case, usually the `Publish packages to Maven Central` step will fail with **405 Not Allowed**._
 
+1. Create branch for Pull Request:
+
+    ```
+    git pull
+    git checkout -b update-development-version
+    ```
+
 1. Change Version for Development:
 
     ```
@@ -54,6 +78,13 @@ Release
     git add .
     git commit -m "version set to 2.0.0-SNAPSHOT for Development"
     git push
+    ```
+
+1. Create Pull Request
+
+    ```
+    git checkout main
+    git branch -D update-release-version
     ```
 
 How-to
