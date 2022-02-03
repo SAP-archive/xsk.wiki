@@ -234,5 +234,7 @@ helm install <demo-..> xsk/xsk-landscape \
 --set dnsentry.targets=<dnsentry>
 ```
 This helm chart will create Hana secret and XSUAA secret in XSK deployment. 
+
 `deployment.landscapeDomain` will add the name in `<landscape-domain-name>.apps.xsk.io`
+
 `dnsentry.targets` will create dns record for this landscape.
