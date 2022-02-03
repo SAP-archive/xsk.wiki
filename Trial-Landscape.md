@@ -196,3 +196,39 @@ kubectl -n <namespace-name> scale --replicas=0 deployment/xsk
 ## Note:
 
 - [Kubectl set env from secret leads to uppercase of the secret keys #107562](https://github.com/kubernetes/kubernetes/issues/107562)
+
+## Provision Landscape with helm
+
+To create new landscape (dedicated instance) go through the following steps:
+
+1. Create new **SAP HANA Database User**, as described [here](https://www.xsk.io/setup/prerequisites/database-user/).
+1. Obtain access to the XSK Trial Kubernetes cluster _(kubeconfig)_.
+1. Create **hana-cloud-database** secret as described in the [`Create an SAP HANA Cloud secret`](https://www.xsk.io/setup/kyma/#steps) step.
+1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps)
+1. Get ingress hostname
+
+```commands
+  kubectl get service -n istio-system istio-ingressgateway -o jsonpath="{.status.loadBalancer.ingress[0].hostname}"
+```
+
+1. Deploy XSK in the target namespace using values from previous steps.
+
+```text
+helm repo add xsk https://sap.github.io/xsk
+helm repo update
+```
+
+```yaml
+helm upgrade <demo-..> xsk/xsk-landscape \
+--set namespace.name=<xsk-demo-..> \
+--set secretHana.hanaUsername=<HANA-Username> \
+--set secretHana.hanaPassword=<HANA-Password> \
+--set secretHana.hanaUrl=<HANA-Url> \
+--set secretXsuaa.url=<XSUAA-Url> \
+--set secretXsuaa.clientId='<XSUAA-client-id>' \
+--set secretXsuaa.clientSecret='<XSUAA-client-secret>' \
+--set secretXsuaa.verificationKey="<XSUAA-verification-key>" \
+--set secretXsuaa.xsappname='<XSUAA-xsappname>' \
+--set deployment.landscapeDomain=<landscape-domain-name> \
+--set dnsentry.targets=<dnsentry>
+```
