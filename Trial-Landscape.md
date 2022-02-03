@@ -2,7 +2,6 @@
 
 The **shared** XSK Trial instance is available at: https://trial.apps.xsk.io
 
-## Provision Landscape with [helm](https://github.com/SAP/xsk/wiki/Trial-Landscape#provision-landscape-with-helm)
 ## Provision Landscape
 
 To create new landscape (dedicated instance) go through the following steps:
