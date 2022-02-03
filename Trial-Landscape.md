@@ -249,5 +249,5 @@ This helm chart will create Hana secret and XSUAA secret in XSK deployment.
 
 It's take a while to create dns record, namespace and deployment.
 
-1. Assign the necessary roles as described in the [`Assign the Developer and Operator roles `](https://www.xsk.io/setup/kyma/#steps) step.
-1. Login by going to [`https://<landscape-domain>.apps.xsk.io`](https://<landscape-domain>.apps.xsk.io)
+Assign the necessary roles as described in the [`Assign the Developer and Operator roles `](https://www.xsk.io/setup/kyma/#steps) step.
+Login by going to [`https://<landscape-domain>.apps.xsk.io`](https://<landscape-domain>.apps.xsk.io)
