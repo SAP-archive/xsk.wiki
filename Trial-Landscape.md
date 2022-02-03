@@ -4,6 +4,8 @@ The **shared** XSK Trial instance is available at: https://trial.apps.xsk.io
 
 ## Provision Landscape
 
+* Note: You can [Provision Landscape with helm](#Provision-Landscape-with-helm)
+
 To create new landscape (dedicated instance) go through the following steps:
 
 1. Create new **SAP HANA Database User**, as described [here](https://www.xsk.io/setup/prerequisites/database-user/).
