@@ -205,7 +205,15 @@ To create new landscape (dedicated instance) go through the following steps:
 
 1. Create new **SAP HANA Database User**, as described [here](https://www.xsk.io/setup/prerequisites/database-user/).
 1. Obtain access to the XSK Trial Kubernetes cluster _(kubeconfig)_.
-1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#:~:text=Create%20an%20XSUAA%20service%20instance%3A)
+1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps) step:
+    > _**Note:**_ For better isolation create a separate Subaccount, and create there the XSUAA service instance, by using the JSON definition.
+
+    > _**Note:**_ Update the **redirect-uris** section with the following pattern to match the **xsk.io** domain:
+    ```json
+    "redirect-uris":[
+        "https://<landscape-domain>.apps.xsk.io"
+    ]
+    ```
 1. Get ingress hostname
 
 ```commands
@@ -235,6 +243,6 @@ helm install <demo-..> xsk/xsk-landscape \
 ```
 This helm chart will create Hana secret and XSUAA secret in XSK deployment. 
 
-`deployment.landscapeDomain` will add the name in `<landscape-domain-name>.apps.xsk.io`
+`deployment.landscapeDomain` will add the name in `<landscape-domain-name>.apps.xsk.io`.
 
-`dnsentry.targets` will create dns record for this landscape the value is from step `Get ingress hostname`
+`dnsentry.targets` will create dns record for this landscape, you can take the value from step `Get ingress hostname`.
