@@ -212,7 +212,7 @@ To create new landscape (dedicated instance) go through the following steps:
   kubectl get service -n istio-system istio-ingressgateway -o jsonpath="{.status.loadBalancer.ingress[0].hostname}"
 ```
 
-1. Deploy XSK in the target namespace using values from previous steps.
+5. Deploy XSK in the target namespace using values from previous steps.
 
 ```text
 helm repo add xsk https://sap.github.io/xsk
