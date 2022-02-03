@@ -221,7 +221,7 @@ helm repo update
 ```
 
 ```yaml
-helm upgrade <demo-..> xsk/xsk-landscape \
+helm install <demo-..> xsk/xsk-landscape \
 --set namespace.name=<xsk-demo-..> \
 --set secretHana.hanaUsername=<HANA-Username> \
 --set secretHana.hanaPassword=<HANA-Password> \
