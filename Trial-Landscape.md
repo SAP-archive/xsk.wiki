@@ -205,8 +205,7 @@ To create new landscape (dedicated instance) go through the following steps:
 
 1. Create new **SAP HANA Database User**, as described [here](https://www.xsk.io/setup/prerequisites/database-user/).
 1. Obtain access to the XSK Trial Kubernetes cluster _(kubeconfig)_.
-1. Create **hana-cloud-database** secret as described in the [`Create an SAP HANA Cloud secret`](https://www.xsk.io/setup/kyma/#steps) step.
-1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#steps)
+1. Create **XSUAA Service Instance** as described in the [`Create an XSUAA service instance`](https://www.xsk.io/setup/kyma/#:~:text=Create%20an%20XSUAA%20service%20instance%3A)
 1. Get ingress hostname
 
 ```commands
