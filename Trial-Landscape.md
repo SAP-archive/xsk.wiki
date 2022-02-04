@@ -4,7 +4,7 @@ The **shared** XSK Trial instance is available at: https://trial.apps.xsk.io
 
 ## Provision Landscape
 
-* Note: You can [Provision Landscape with helm](#Provision-Landscape-with-helm)
+> **_NOTE:_** You can [Provision Landscape with helm](#Provision-Landscape-with-helm)
 
 To create new landscape (dedicated instance) go through the following steps:
 
