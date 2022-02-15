@@ -229,17 +229,17 @@ helm repo update
 
 ```yaml
 helm install <demo-..> xsk/xsk-landscape \
---set namespace.name=<xsk-demo-..> \
---set secretHana.hanaUsername=<HANA-Username> \
---set secretHana.hanaPassword=<HANA-Password> \
---set secretHana.hanaUrl=<HANA-Url> \
---set secretXsuaa.url=<XSUAA-Url> \
+--set namespace.name='<xsk-demo-..>' \
+--set secretHana.hanaUsername='<HANA-Username>' \
+--set secretHana.hanaPassword='<HANA-Password>' \
+--set secretHana.hanaUrl='<HANA-Url>' \
+--set secretXsuaa.url='<XSUAA-Url>' \
 --set secretXsuaa.clientId='<XSUAA-client-id>' \
 --set secretXsuaa.clientSecret='<XSUAA-client-secret>' \
---set secretXsuaa.verificationKey="<XSUAA-verification-key>" \
+--set secretXsuaa.verificationKey='<XSUAA-verification-key>' \
 --set secretXsuaa.xsappname='<XSUAA-xsappname>' \
---set deployment.landscapeDomain=<landscape-domain-name> \
---set dnsentry.targets=<dnsentry>
+--set deployment.landscapeDomain='<landscape-domain-name>' \
+--set dnsentry.targets='<dnsentry>'
 ```
 This helm chart will create Hana secret and XSUAA secret in XSK deployment. 
 
