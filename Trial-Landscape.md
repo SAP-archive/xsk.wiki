@@ -229,14 +229,14 @@ helm repo update
 
 ```yaml
 helm install --create-namespace -n <namespace> <release-name> xsk-landscape \
---set secretHana.hanaUsername='<HANA-Username>' \
---set secretHana.hanaPassword='<HANA-Password>' \
---set secretHana.hanaUrl='<HANA-Url>' \
---set secretXsuaa.url='<XSUAA-Url>' \
---set secretXsuaa.clientId='<XSUAA-client-id>' \
---set secretXsuaa.clientSecret='<XSUAA-client-secret>' \
---set secretXsuaa.verificationKey='<XSUAA-verification-key>' \
---set secretXsuaa.xsappname='<XSUAA-xsappname>' \
+--set hana.username='<HANA-Username>' \
+--set hana.password='<HANA-Password>' \
+--set hana.url='<HANA-Url>' \
+--set xsuaa.url='<XSUAA-Url>' \
+--set xsuaa.clientId='<XSUAA-client-id>' \
+--set xsuaa.clientSecret='<XSUAA-client-secret>' \
+--set xsuaa.verificationKey='<XSUAA-verification-key>' \
+--set xsuaa.xsappname='<XSUAA-xsappname>' \
 --set dnsentry.targets='<dnsentry>'
 ```
 This helm chart will create Hana secret and XSUAA secret, namespace, dnsentry, virtualservice, gateway, persistent volume claim. 
