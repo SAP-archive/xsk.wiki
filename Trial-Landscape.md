@@ -239,7 +239,7 @@ helm install --create-namespace -n <namespace> <release-name> xsk-landscape \
 --set secretXsuaa.xsappname='<XSUAA-xsappname>' \
 --set dnsentry.targets='<dnsentry>'
 ```
-This helm chart will create Hana secret and XSUAA secret in XSK deployment, namespace, dnsentry, virtualservice, gateway, persistent volume claim. 
+This helm chart will create Hana secret and XSUAA secret, namespace, dnsentry, virtualservice, gateway, persistent volume claim. 
 
 When you set <release-name> will add the name in `<release-name>.apps.xsk.io` for domain record.
 
