@@ -228,8 +228,7 @@ helm repo update
 ```
 
 ```yaml
-helm install <demo-..> xsk/xsk-landscape -n '<xsk-demo-..>' \
---set namespace.name='<xsk-demo-..>' \
+helm install --create-namespace -n <namespace> <release-name> xsk-landscape \
 --set secretHana.hanaUsername='<HANA-Username>' \
 --set secretHana.hanaPassword='<HANA-Password>' \
 --set secretHana.hanaUrl='<HANA-Url>' \
@@ -238,12 +237,11 @@ helm install <demo-..> xsk/xsk-landscape -n '<xsk-demo-..>' \
 --set secretXsuaa.clientSecret='<XSUAA-client-secret>' \
 --set secretXsuaa.verificationKey='<XSUAA-verification-key>' \
 --set secretXsuaa.xsappname='<XSUAA-xsappname>' \
---set deployment.landscapeDomain='<landscape-domain-name>' \
 --set dnsentry.targets='<dnsentry>'
 ```
-This helm chart will create Hana secret and XSUAA secret in XSK deployment. 
+This helm chart will create Hana secret and XSUAA secret in XSK deployment, namespace, dnsentry, virtualservice, gateway, persistent volume claim. 
 
-`deployment.landscapeDomain` will add the name in `<landscape-domain-name>.apps.xsk.io`.
+When you set <release-name> will add the name in `<release-name>.apps.xsk.io` for domain record.
 
 `dnsentry.targets` will create dns record for this landscape, you can take the value from step `Get ingress hostname`.
 
