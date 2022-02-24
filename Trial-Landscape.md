@@ -245,7 +245,7 @@ When you set <release-name> will add the name in `<release-name>.apps.xsk.io` fo
 
 `dnsentry.targets` will create dns record for this landscape, you can take the value from step `Get ingress hostname`.
 
-When you pass `helm install -n '<xsk-demo-..>'` this will install the chart in particular namespace.
+When you pass `helm install -n '<xsk-demo-..>'` this will install the chart in particular namespace and you need to delete namespace manually if you don't need anymore.
 It's take a while to create dns record, namespace and deployment.
 
 Assign the necessary roles as described in the [`Assign the Developer and Operator roles `](https://www.xsk.io/setup/kyma/#steps) step.
