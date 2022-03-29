@@ -27,6 +27,12 @@ Triggering the `Pre-release` action is useful for test & development purposes.
     git push --delete origin pre5.4.0
     ```
 
+Stage release
+---
+Can be trigger:
+1. When you trigger Pre-release - this will deploy to Stage release the last code version from main branch.
+2. From Github Actions -> Stage-release -> Run workflow -> type XSK version - this will deploy to Stage release version which is already build.
+
 Release
 ---
 
